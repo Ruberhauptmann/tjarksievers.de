@@ -57,7 +57,7 @@ services:
       - reverse-proxy
 
   saboga-manage:
-    image: ghcr.io/ruberhauptmann/saboga-api:0.1.6
+    image: ghcr.io/ruberhauptmann/saboga-api:0.2.0
     container_name: saboga-manage
     environment:
       POSTGRES_PASSWORD: ${POSTGRES_ADMIN}
