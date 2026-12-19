@@ -18,16 +18,24 @@ jobs:
       with:
         ssh-key: ${{ secrets.LECTURE_NOTES_DEPLOY_KEY }}
         submodules: 'recursive'
-    - name: Setup ssh auth
-      run: >
-        ssh-agent -a $SSH_AUTH_SOCK > /dev/null &&
-        mkdir -p ~/.ssh &&
-        chmod 700 ~/.ssh &&
-        ssh-add - <<< "$SSH_PRIVATE_KEY" &&
-        cat host_key.txt >> ~/.ssh/known_hosts
+
+    - name: Setup ssh
       env:
         SSH_PRIVATE_KEY: ${{ secrets.SSH_KEY }}
-        SSH_AUTH_SOCK: /tmp/ssh_agent.sock
+      run: |
+        mkdir -p ~/.ssh
+        chmod 700 ~/.ssh
+        echo "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+        chmod 600 ~/.ssh/deploy_key
+        cat >> ~/.ssh/config <<EOF
+        Host tjarksievers.de
+          User deploy
+          IdentityFile ~/.ssh/deploy_key
+          IdentitiesOnly yes
+          StrictHostKeyChecking yes
+        EOF
+        cat host_key.txt >> ~/.ssh/known_hosts
+        ssh -o BatchMode=yes deploy@tjarksievers.de true
     - name: Import docker contect to deploy
       run: docker context import production production.dockercontext
     - name: Run deployment
@@ -41,4 +49,3 @@ jobs:
         BGG_PASSWORD: ${{ secrets.BGG_PASSWORD }}
         BGG_API_KEY: ${{ secrets.BGG_API_KEY }}
         WORDPRESS_DB_PASSWORD: ${{ secrets.WORDPRESS_DB_PASSWORD }}
-        SSH_AUTH_SOCK: /tmp/ssh_agent.sock
