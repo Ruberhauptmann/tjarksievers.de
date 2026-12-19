@@ -59,6 +59,8 @@ services:
   saboga-manage:
     image: ghcr.io/ruberhauptmann/saboga-api:0.2.3
     container_name: saboga-manage
+    depends_on:
+      - saboga-database
     environment:
       POSTGRES_PASSWORD: ${POSTGRES_ADMIN}
     restart: always
