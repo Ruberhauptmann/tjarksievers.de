@@ -1,8 +1,9 @@
-# tjarksievers.de:22 SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.10
-# tjarksievers.de:22 SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.10
-tjarksievers.de ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDT4/UQSrQ99qwi852JMuU6Ba8W0PCBiqb3vT91D3h5jSijYvyAxC8FBUJ6WLsAwe6EiCxctm08Obegk5n+cgi3u4tjIDbsS14uOXe62OruUepbe6jiJs+ikSrJ0s6kmZ5knsAKPr2CYlf+AvC/6Mxd/a3Zi4hO9EggZcxw7D69+Xol6hZEk/kDieGIgjGyicklC1NBcMcFamxuT5YlXR/Z7p75imKIkTsUd5q/myxYJhC/CH0NKjQUSSc/yu6v7Am9GryI5FANecuPlMvez2cpkJuGDini/7zeaCEvLI7G3RNwTQUlqRGBHVtMwTYFXr4pL0PbsB8M0bw+OBDaRNVLCxgMVyS3CIxwPY1bgRn5ca5l4Fo3gZHd++LzZw6Oz/VXgJi8BbH3pCSPJRRGX921CtKAzrHqQYzxuWNbXp9PKBKskE0+xqguneuFmkOVhpOVjzgn+Bj8QBkpePRFICcl1RhEhynNzMm55hdAEZepE4O0s4HfcQQGGnsdFWjwGrE1ci/R1XbayqpzyzKUywh9TF2sdQxxWxg1TH99ca69dmhl+UgTk6cSU5RebZchJTryf0CWDd0N+1NCEraG8tWY6eX4pnlc9taMrfU+xudfvCI7GvvMKdFQQb4AUjVU/dxzsNI2cpXC7x1NRWeUChYsdLgkmkeh2p62AbbsdLW+5Q==
-# tjarksievers.de:22 SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.10
-# tjarksievers.de:22 SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.10
-tjarksievers.de ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBGhAeOK0/kbKZRXMQvlMCEeRgtzoLxyv9Xgwr/TeiTjkNbtgg6PagbC0x6RvJYIJsry3Dpo54LwNUHmAVRTrPYQ=
-# tjarksievers.de:22 SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.10
-tjarksievers.de ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIMgtKcPuaIv04BKoB6OWP6MrlU+mDaFBLm93M1KbGvC
+# tjarksievers.de:22 SSH-2.0-OpenSSH_9.2p1 Debian-2+deb12u10
+tjarksievers.de ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCtBpNtHG0TLFX0Kl/NvqOkiYEr9rFT1dzOIpavtU0WTGEP2PMuu4EEOKWMEhEZV94ELi18xrHpdC5EY8yLSZb9wUbQ/A2ACfjrM6aV4e3gFYw6KitpuPgbJBjfYL/VJ2RReUjaFOjTONbtlIqOD+lw1nq5+lmGSOFNPnwQwMs19Q3y4KvZ//nILpfRHh5vNRHMf/h5T7FfwkfTp4z0qZyQlU+ggWFz3jxjUDvAC6cs40QGGKCp532Kzlz4ngjL0Z8Epg8A0eNpLMiQ390j+I/QD609cQ7YQ7W8U1T3wJbPySdGmW4RS1WNJtQsjC43N61gKhT3cF/pDd79AYDXLpL8ASw3y8e+iAgpC45H98KBTMPqNQfOCrtjnANqzKdMd4BeLax2FEj3fkhbmLkvF3wJmj7hiUdBs09uFq9SBRsE0rt9Sqnsq4WCvgL0tBDE+wnT5JLMvvi1MsgTltye9B2tRzIDKtDPQJJvjtd8iBt6OHedljDcvyS5kCi2IK1L3PE=
+# tjarksievers.de:22 SSH-2.0-OpenSSH_9.2p1 Debian-2+deb12u10
+tjarksievers.de ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBLOx0YfRK+lnIBRWmhB4NbTpUqSfa+c+UzD59sHz60Qw0iHW/nows0UjK8A2roNZOg4qh+8q7wMMX6bDinPTBHo=
+# tjarksievers.de:22 SSH-2.0-OpenSSH_9.2p1 Debian-2+deb12u10
+tjarksievers.de ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJthwDH6qAWvIOXxHS/UUhm8kq/moZU8Mq+NjY9BEs2U
+# tjarksievers.de:22 SSH-2.0-OpenSSH_9.2p1 Debian-2+deb12u10
+# tjarksievers.de:22 SSH-2.0-OpenSSH_9.2p1 Debian-2+deb12u10
+# tjarksievers.de:22 SSH-2.0-OpenSSH_9.2p1 Debian-2+deb12u10
