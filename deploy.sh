@@ -12,6 +12,8 @@ files=(
 COMPOSE_FILE=$( IFS=:; printf '%s' "${files[*]}" )
 export COMPOSE_FILE
 
+ssh -vvv deploy@tjarksievers.de true 2>&1 | tail -20
+
 echo "Building images..."
 docker --context=production compose build
 
