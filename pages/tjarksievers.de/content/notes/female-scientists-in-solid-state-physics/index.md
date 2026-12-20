@@ -3,6 +3,7 @@ title = "Female scientists in solid state physics"
 url = "/notes/female-scientists-in-solid-state-physics/"
 categories = ["General"]
 date = 2026-09-06
+lastmod = 2026-09-06
 +++
 ## Benedetta Flebus
 

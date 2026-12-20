@@ -3,6 +3,7 @@ title = "History of Superconductivity Research"
 url = "/notes/history-of-superconductivity-research/"
 categories = ["Superconductivity"]
 date = 2026-09-06
+lastmod = 2026-09-06
 +++
 First experimental evidence in mercury: Further experiments with liquid helium. C. On the change of electric resistance of pure metals at very low temperatures etc. IV. The resistance of pure mercury at helium temperatures
 

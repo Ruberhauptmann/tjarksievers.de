@@ -3,6 +3,7 @@ title = "Downfolding"
 url = "/notes/downfolding/"
 categories = ["Unsorted"]
 date = 2026-09-06
+lastmod = 2026-09-06
 +++
 Questions: what is downfolding exactly?
 What does it enable us to do?

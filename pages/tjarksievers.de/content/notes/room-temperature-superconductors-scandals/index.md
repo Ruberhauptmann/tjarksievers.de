@@ -3,6 +3,7 @@ title = "Room Temperature Superconductors Scandals"
 url = "/notes/room-temperature-superconductors-scandals/"
 categories = ["General"]
 date = 2026-09-06
+lastmod = 2026-09-06
 +++
 There were two separate incidents of publishing scandals in condensed matter physics. In one, (Ranga Dias, CSH and LuNH),
 

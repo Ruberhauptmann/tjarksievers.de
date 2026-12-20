@@ -125,6 +125,7 @@ class PublishNotesTest(unittest.TestCase):
         topic = (self.output / "topic" / "index.md").read_text(encoding="utf-8")
         self.assertIn('title = "Topic title"', topic)
         self.assertIn("date = 2024-01-01", topic)
+        self.assertIn("lastmod = 2024-01-01", topic)
         self.assertIn('url = "/notes/topic/"', topic)
         self.assertIn('[Other alias](../other/)', topic)
         self.assertIn('Private', topic)
@@ -158,6 +159,7 @@ class PublishNotesTest(unittest.TestCase):
 
         dated = (self.output / "dated" / "index.md").read_text(encoding="utf-8")
         self.assertIn("date = 2024-01-02", dated)
+        self.assertIn("lastmod = 2024-01-02", dated)
         self.assertIn("[Paper](<https://arxiv.org/abs/2306.05149>)", dated)
         self.assertFalse((self.output / "paper2024").exists())
 

@@ -3,6 +3,7 @@ title = "FAIR Research and Data Management"
 url = "/notes/fair-research-and-data-management/"
 categories = ["General"]
 date = 2026-09-06
+lastmod = 2026-09-06
 +++
 
 

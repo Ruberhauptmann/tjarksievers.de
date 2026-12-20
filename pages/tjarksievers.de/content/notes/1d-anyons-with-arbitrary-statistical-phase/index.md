@@ -3,6 +3,7 @@ title = "1D Anyons with Arbitrary Statistical Phase"
 url = "/notes/1d-anyons-with-arbitrary-statistical-phase/"
 categories = ["Unsorted"]
 date = 2026-09-06
+lastmod = 2026-09-06
 download = "Presentation 1D Anyons with Arbitrary Statistical Phase.pdf"
 +++
 References:

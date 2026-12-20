@@ -595,6 +595,7 @@ def _plan_obsidian_notes(
         published_date = _note_date(metadata, source)
         if published_date:
             fields["date"] = published_date
+            fields["lastmod"] = published_date
         if first_pdf:
             fields["download"] = first_pdf
         plan.append(PlannedNote(slug, files, _frontmatter(fields) + body))

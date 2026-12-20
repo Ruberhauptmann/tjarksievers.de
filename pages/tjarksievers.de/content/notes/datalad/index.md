@@ -3,6 +3,7 @@ title = "Datalad"
 url = "/notes/datalad/"
 categories = ["Software Testing and Development"]
 date = 2026-09-08
+lastmod = 2026-09-08
 +++
 From their [Website](https://www.datalad.org/):
 

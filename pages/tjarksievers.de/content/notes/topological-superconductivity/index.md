@@ -3,6 +3,7 @@ title = "Topological Superconductivity"
 url = "/notes/topological-superconductivity/"
 categories = ["Superconductivity"]
 date = 2026-09-06
+lastmod = 2026-09-06
 +++
 Classification: can insulators be adiabatically connected? adiabatic theorem [On the Adiabatic Theorem of Quantum Mechanics](<https://doi.org/10.1143/JPSJ.5.435>)
 

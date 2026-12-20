@@ -3,6 +3,7 @@ title = "Superconductivity with finite-momentum pairing"
 url = "/notes/superconductivity-with-finite-momentum-pairing/"
 categories = ["Superconductivity"]
 date = 2026-09-06
+lastmod = 2026-09-06
 +++
 In new (especially high $T_C$) superconductors, BCS theory with pairing of electrons with the same energy and momentum does not work anymore.
 > [!note]

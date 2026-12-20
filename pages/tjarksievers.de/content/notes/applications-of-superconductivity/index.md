@@ -3,6 +3,7 @@ title = "Applications of Superconductivity"
 url = "/notes/applications-of-superconductivity/"
 categories = ["Superconductivity"]
 date = 2026-09-06
+lastmod = 2026-09-06
 +++
 [Superconductors in Applications; Some Practical Aspects](<https://doi.org/10.1109/TASC.2009.2019287>)
 

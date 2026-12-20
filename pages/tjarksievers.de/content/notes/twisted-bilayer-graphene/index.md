@@ -3,6 +3,7 @@ title = "Twisted Bilayer Graphene"
 url = "/notes/twisted-bilayer-graphene/"
 categories = ["Superconductivity"]
 date = 2026-09-06
+lastmod = 2026-09-06
 download = "240424_Rai_MATGB.pdf"
 +++
 TODO: History of how we thought twisted system became interesting, Information about the system structure and the interesting features

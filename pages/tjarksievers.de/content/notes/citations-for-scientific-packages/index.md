@@ -3,6 +3,7 @@ title = "Citations for Scientific Packages"
 url = "/notes/citations-for-scientific-packages/"
 categories = ["General"]
 date = 2026-09-06
+lastmod = 2026-09-06
 +++
 sisl (Atomic calculations?: sisl
 

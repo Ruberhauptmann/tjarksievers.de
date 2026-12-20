@@ -3,6 +3,7 @@ title = "DMFT"
 url = "/notes/dmft/"
 categories = ["Computing"]
 date = 2026-09-06
+lastmod = 2026-09-06
 download = "240604_Bremer_Zwischenvortrag.pdf"
 +++
 Comprehensive review by Georges et. al. [Dynamical mean-field theory of strongly correlated fermion systems and the limit of infinite dimensions](<https://doi.org/10.1103/RevModPhys.68.13>)

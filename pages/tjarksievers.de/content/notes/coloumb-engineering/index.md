@@ -3,6 +3,7 @@ title = "Coloumb engineering"
 url = "/notes/coloumb-engineering/"
 categories = ["Unsorted"]
 date = 2026-09-06
+lastmod = 2026-09-06
 +++
 Landmark Paper:
 [Coulomb engineering of the bandgap and excitons in two-dimensional materials](<https://doi.org/10.1038/ncomms15251>)

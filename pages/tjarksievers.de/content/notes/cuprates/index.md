@@ -3,6 +3,7 @@ title = "Cuprates"
 url = "/notes/cuprates/"
 categories = ["Superconductivity"]
 date = 2026-09-06
+lastmod = 2026-09-06
 +++
 
 ### Self-test and recall questions

@@ -3,6 +3,7 @@ title = "Superfluid stiffness, superfluid weight"
 url = "/notes/superfluid-stiffness-superfluid-weight/"
 categories = ["Superconductivity"]
 date = 2026-09-06
+lastmod = 2026-09-06
 +++
 [Superfluid density and collective modes of fermion superfluid in dice lattice](<https://doi.org/10.1038/s41598-021-93007-z>)
 

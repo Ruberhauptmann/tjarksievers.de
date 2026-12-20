@@ -3,6 +3,7 @@ title = "Quantum Metric"
 url = "/notes/quantum-metric/"
 categories = ["Superconductivity"]
 date = 2026-09-06
+lastmod = 2026-09-06
 download = "240627_Sievers_Flat_Band_SC.pdf"
 +++
 General introduction into the formalism: [Quantum Geometric Tensor (Fubini-Study Metric) in Simple Quantum System: A pedagogical Introduction](<https://arxiv.org/abs/1012.1337>)
