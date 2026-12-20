@@ -1,16 +1,29 @@
 +++
 title = "saboga"
-date = 2024-07-31
-link = "https://github.com/Ruberhauptmann/saboga-frontend"
+date = 2026-12-20
+link = "https://saboga.tjarksievers.de"
 author = "Tjark Sievers"
 categories = ["Project Showcases"]
-tags = ["React", "TailwindCSS", "Docker", "FastAPI", "Python"]
-image = "screenshot.webp"
+tags = ["React", "TailwindCSS", "Docker", "Django", "Python"]
+image = "home.png"
 +++
 
-This is a little project utilising data from Boardgamegeek to show historical rating and rank data of the ranked games.
+Data visualization platform for BoardGameGeek ratings and rankings.
 
 <!--more-->
 
-The backend is [here](https://github.com/Ruberhauptmann/saboga-api).
+**Tech Stack:** React, TailwindCSS (frontend) · Django, Python (backend) · Docker
 
+**What it does:**
+Visualizes historical rating and rank data of board games from BoardGameGeek, making it easy to track how games perform over time.
+
+**Backend:** [saboga-api](https://github.com/Ruberhauptmann/saboga-api)
+
+### Home Dashboard
+![Home dashboard](home.png)
+
+### Game Detail Page
+![Game detail page](detail.png)
+
+### Search & Browse
+![Search and browse interface](search_browse.png)
