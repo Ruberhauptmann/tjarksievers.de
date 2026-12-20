@@ -3,10 +3,11 @@ FROM node:current-bookworm AS hugo
 RUN mkdir /src
 WORKDIR /src
 
-COPY hugo_extended_0.135.0_linux-amd64.deb /src/
-
-RUN apt-get -y update
-RUN apt-get -y install /src/hugo_extended_0.135.0_linux-amd64.deb
+RUN apt-get -y update \
+    && apt-get -y install curl ca-certificates \
+    && curl -fsSL https://github.com/gohugoio/hugo/releases/download/v0.162.1/hugo_extended_0.162.1_linux-amd64.tar.gz -o /tmp/hugo.tar.gz \
+    && tar -xzf /tmp/hugo.tar.gz -C /usr/local/bin hugo \
+    && rm /tmp/hugo.tar.gz
 
 COPY themes/ /src/themes/
 COPY config.toml /src/
