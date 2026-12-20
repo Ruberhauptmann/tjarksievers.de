@@ -61,7 +61,7 @@ Add user ``backup``, give role ``backup``on database ``admin``
 
 ## Curated public notes
 
-The main Hugo site can publish a small, explicitly selected library at `/notes/` without making the existing password-protected `/lecture-notes/` collection public.
+The main Hugo site publishes a small, explicitly selected library at `/notes/`. The private lecture-notes submodule is excluded from both Hugo builds via `ignoreFiles` in `pages/tjarksievers.de/config.toml` and from the Docker build context via `pages/tjarksievers.de/.dockerignore`, so unselected notes are not included in public pages, taxonomies, feeds, or the sitemap. The `/categories/lecture-notes/` category remains available and contains only explicitly allowlisted public copies. The old password-protected `/lecture-notes/` area is no longer deployed.
 
 Edit `pages/tjarksievers.de/notes-curation.toml` and add the exact source folder names to the `notes` array. For example:
 

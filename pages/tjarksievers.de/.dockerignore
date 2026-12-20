@@ -1,0 +1,4 @@
+# Private lecture notes must never enter the public Hugo build context.
+content/lecture-notes/
+content/lecture-notes/**
+nginx-config/lecture-notes.htpasswd

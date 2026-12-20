@@ -27,7 +27,7 @@ class PublishNotesTest(unittest.TestCase):
         note_dir = self.source / name
         note_dir.mkdir()
         (note_dir / "index.md").write_text(
-            '+++\ntitle = "Test note"\ndownload = "classnotes.pdf"\n+++\n\nSummary\n',
+            '+++\ntitle = "Test note"\ndownload = "classnotes.pdf"\ncategories = ["Lecture Notes"]\n+++\n\nSummary\n',
             encoding="utf-8",
         )
         if pdf:
@@ -53,6 +53,7 @@ class PublishNotesTest(unittest.TestCase):
 
         published = self.output / "Public note"
         self.assertTrue((published / "index.md").is_file())
+        self.assertIn('categories = ["Lecture Notes"]', (published / "index.md").read_text(encoding="utf-8"))
         self.assertTrue((published / "classnotes.pdf").is_file())
         self.assertFalse((published / "classnotes.tex").exists())
         self.assertFalse((published / "chapters").exists())
