@@ -58,3 +58,31 @@ docker exec -it saboga-database mongosh --authenticationDatabase admin -u "siteU
 Then add the user ``api-user``, give role ``readWrite`` on database ``boardgames``
 
 Add user ``backup``, give role ``backup``on database ``admin``
+
+## Curated public notes
+
+The main Hugo site can publish a small, explicitly selected library at `/notes/` without making the existing password-protected `/lecture-notes/` collection public.
+
+Edit `pages/tjarksievers.de/notes-curation.toml` and add the exact source folder names to the `notes` array. For example:
+
+```toml
+notes = [
+  "PHY-E4 - Festkörperphysik",
+]
+```
+
+Run the shared publisher locally with Python 3.11 or newer:
+
+```shell
+python3 pages/tjarksievers.de/scripts/publish_notes.py
+```
+
+Lecture notes are selected by the `notes` array. Obsidian notes are selected by the wiki-links in `obsidian_toc`; `obsidian_vault` points to the local vault. Both sources generate the same `content/notes/` tree and use the same Hugo templates. The Obsidian importer converts wiki-links and embeds and copies only referenced attachments and PDFs.
+
+The selected public outputs live in `content/notes/` and should be committed so CI can build them without access to iCloud. After editing the manifest or Obsidian TOC, rerun the publisher and commit the resulting changes. Unselected notes, LaTeX sources, chapter files, and vault content are not copied. The Docker build only runs Hugo.
+
+Run the publisher tests with:
+
+```shell
+python3 -m unittest discover -s pages/tjarksievers.de/scripts -p 'test_*.py'
+```

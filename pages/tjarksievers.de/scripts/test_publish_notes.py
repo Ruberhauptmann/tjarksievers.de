@@ -1,0 +1,150 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from publish_notes import PublishError, publish
+
+
+class PublishNotesTest(unittest.TestCase):
+    def setUp(self):
+        self.temp_dir = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp_dir.name)
+        self.source = self.root / "lecture-notes"
+        self.output = self.root / "notes"
+        self.manifest = self.root / "notes-curation.toml"
+        self.source.mkdir()
+        self.output.mkdir()
+        (self.output / "_index.md").write_text("section", encoding="utf-8")
+        (self.output / ".gitignore").write_text("generated", encoding="utf-8")
+
+    def tearDown(self):
+        self.temp_dir.cleanup()
+
+    def add_note(self, name, *, pdf=True, tex=True):
+        note_dir = self.source / name
+        note_dir.mkdir()
+        (note_dir / "index.md").write_text(
+            '+++\ntitle = "Test note"\ndownload = "classnotes.pdf"\n+++\n\nSummary\n',
+            encoding="utf-8",
+        )
+        if pdf:
+            (note_dir / "classnotes.pdf").write_bytes(b"pdf")
+        if tex:
+            (note_dir / "classnotes.tex").write_text("private source", encoding="utf-8")
+        chapters = note_dir / "chapters"
+        chapters.mkdir()
+        (chapters / "secret.pdf").write_bytes(b"private chapter")
+
+    def set_notes(self, notes):
+        entries = ", ".join(json.dumps(note) for note in notes)
+        self.manifest.write_text(f"notes = [{entries}]\n", encoding="utf-8")
+
+    def test_copies_only_allowlisted_page_and_declared_pdf(self):
+        self.add_note("Public note")
+        self.add_note("Private note")
+        (self.output / "stale").mkdir()
+        (self.output / "stale" / "old.md").write_text("old", encoding="utf-8")
+        self.set_notes(["Public note"])
+
+        self.assertEqual(publish(self.manifest, self.source, self.output), 1)
+
+        published = self.output / "Public note"
+        self.assertTrue((published / "index.md").is_file())
+        self.assertTrue((published / "classnotes.pdf").is_file())
+        self.assertFalse((published / "classnotes.tex").exists())
+        self.assertFalse((published / "chapters").exists())
+        self.assertFalse((self.output / "Private note").exists())
+        self.assertFalse((self.output / "stale").exists())
+        self.assertEqual((self.output / "_index.md").read_text(encoding="utf-8"), "section")
+        self.assertEqual((self.output / ".gitignore").read_text(encoding="utf-8"), "generated")
+
+    def test_empty_allowlist_removes_generated_notes(self):
+        self.add_note("Private note")
+        (self.output / "old-note").mkdir()
+        self.set_notes([])
+
+        self.assertEqual(publish(self.manifest, self.source, self.output), 0)
+
+        self.assertFalse((self.output / "old-note").exists())
+        self.assertFalse((self.output / "Private note").exists())
+        self.assertTrue((self.output / "_index.md").is_file())
+
+    def test_missing_pdf_fails_before_clearing_output(self):
+        self.add_note("Incomplete note", pdf=False)
+        (self.output / "keep-on-error").write_text("keep", encoding="utf-8")
+        self.set_notes(["Incomplete note"])
+
+        with self.assertRaises(PublishError):
+            publish(self.manifest, self.source, self.output)
+
+        self.assertTrue((self.output / "keep-on-error").is_file())
+
+    def test_rejects_path_traversal(self):
+        self.set_notes(["../private"])
+
+        with self.assertRaises(PublishError):
+            publish(self.manifest, self.source, self.output)
+
+    def set_obsidian(self, vault, toc="03 Resources/Overview over my notes.md"):
+        self.manifest.write_text(
+            f"obsidian_vault = {json.dumps(str(vault))}\n"
+            f"obsidian_toc = {json.dumps(toc)}\n",
+            encoding="utf-8",
+        )
+
+    def test_imports_toc_notes_links_and_attachments(self):
+        vault = self.root / "vault"
+        resources = vault / "03 Resources"
+        science = resources / "Science Topics"
+        attachments = science / "attachments"
+        science.mkdir(parents=True)
+        attachments.mkdir()
+        (resources / "Overview over my notes.md").write_text(
+            "# Scientific Topics\n## General\n- [[Topic]]\n- [[Other|Other alias]]\n",
+            encoding="utf-8",
+        )
+        (science / "Topic.md").write_text(
+            "---\nTitle: \"Topic title\"\n---\n"
+            "See [[Other]] and [[Private]] and ![[image.png|diagram]] and ![[slides.pdf#page=2]].\n",
+            encoding="utf-8",
+        )
+        (science / "Other.md").write_text("Intro\n# Wrong title\n", encoding="utf-8")
+        (science / "Private.md").write_text("Private body\n", encoding="utf-8")
+        (attachments / "image.png").write_bytes(b"image")
+        (attachments / "slides.pdf").write_bytes(b"pdf")
+        self.set_obsidian(vault)
+
+        self.assertEqual(publish(self.manifest, self.source, self.output), 2)
+
+        topic = (self.output / "topic" / "index.md").read_text(encoding="utf-8")
+        self.assertIn('title = "Topic title"', topic)
+        self.assertIn('url = "/notes/topic/"', topic)
+        self.assertIn('../other/', topic)
+        self.assertIn('Private', topic)
+        self.assertIn('![diagram](<image.png>)', topic)
+        self.assertIn('<slides.pdf#page=2>', topic)
+        self.assertIn('download = "slides.pdf"', topic)
+        self.assertNotIn("[[", topic)
+        self.assertTrue((self.output / "topic" / "image.png").is_file())
+        self.assertTrue((self.output / "topic" / "slides.pdf").is_file())
+        other = (self.output / "other" / "index.md").read_text(encoding="utf-8")
+        self.assertIn('title = "Other alias"', other)
+        self.assertFalse((self.output / "private").exists())
+
+    def test_missing_toc_target_fails_before_clearing_output(self):
+        vault = self.root / "vault"
+        resources = vault / "03 Resources"
+        resources.mkdir(parents=True)
+        (resources / "Overview over my notes.md").write_text("- [[Missing]]\n", encoding="utf-8")
+        (self.output / "keep-on-error").write_text("keep", encoding="utf-8")
+        self.set_obsidian(vault)
+
+        with self.assertRaises(PublishError):
+            publish(self.manifest, self.source, self.output)
+
+        self.assertTrue((self.output / "keep-on-error").is_file())
+
+
+if __name__ == "__main__":
+    unittest.main()

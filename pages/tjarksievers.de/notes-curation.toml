@@ -1,0 +1,9 @@
+# Lecture notes are selected by source folder name.
+notes = [
+  "PHY-E4 - Festkörperphysik",
+  "PHY-T2 - Quantenmechanik I",
+]
+
+# Obsidian notes are selected by the wiki-links in this vault note.
+obsidian_vault = "/Users/tjark/Library/Mobile Documents/iCloud~md~obsidian/Documents/Privat/Privat"
+obsidian_toc = "03 Resources/Overview over my notes.md"

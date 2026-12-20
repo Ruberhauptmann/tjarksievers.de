@@ -1,0 +1,13 @@
++++
+title = "Majorana Scandals"
+url = "/notes/majorana-scandals/"
+categories = ["General"]
++++
+[History of the retractions](https://retractionwatch.com/2022/04/24/authors-retract-second-majorana-paper-from-nature/)
+
+Multiple retracted Nature papers
+
+
+
+> [!note] See also
+> [Room Temperature Superconductors Scandals](../room-temperature-superconductors-scandals/) for another recent publishing scandal in the condensed matter realm.

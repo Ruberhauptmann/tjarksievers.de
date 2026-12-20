@@ -1,0 +1,32 @@
+{{ define "main" }}
+<article class="max-w-screen-lg mx-auto my-5 px-4 sm:px-6 botanical-list">
+    <header class="max-w-prose mx-auto prose pb-2 botanical-list-header">
+        <h1>{{ .Title }}</h1>
+        {{ .Content }}
+    </header>
+
+    {{ if .Pages }}
+    <div class="grid grid-cols-1 md:grid-cols-2 grid-flow-row-dense gap-4 my-2 botanical-post-grid">
+        {{ range .Pages.ByDate.Reverse }}
+        {{ $note := . }}
+        <article class="botanical-post-card">
+            <div class="botanical-card-body">
+                {{ if $note.Params.date_finished }}
+                <p class="botanical-post-date">{{ time.Format "January 2006" $note.Params.date_finished }}</p>
+                {{ end }}
+                <h2 class="botanical-post-title"><a href="{{ $note.RelPermalink }}">{{ $note.Title }}</a></h2>
+                <p class="line-clamp-3 text-justify botanical-summary">{{ $note.Summary }}</p>
+                {{ with $note.Params.download }}
+                {{ with $note.Resources.Get . }}
+                <p class="botanical-post-reference"><a href="{{ .RelPermalink }}" download>Download PDF</a></p>
+                {{ end }}
+                {{ end }}
+            </div>
+        </article>
+        {{ end }}
+    </div>
+    {{ else }}
+    <p class="max-w-prose mx-auto prose">No public notes have been published yet.</p>
+    {{ end }}
+</article>
+{{ end }}
