@@ -2,6 +2,7 @@
 title = "Quasicrystals"
 url = "/notes/quasicrystals/"
 categories = ["Unsorted"]
+date = 2026-09-06
 +++
-[wangSuperconductivityFibonacciChain2024](<https://arxiv.org/abs/2403.06157>)
-[amundsenJosephsonEffectFractal2024](<https://arxiv.org/abs/2404.01373>)
+[Superconductivity in the Fibonacci Chain](<https://arxiv.org/abs/2403.06157>)
+[Josephson effect in a fractal geometry](<https://arxiv.org/abs/2404.01373>)

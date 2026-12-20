@@ -2,6 +2,7 @@
 title = "Yubikey GPG and SSH"
 url = "/notes/yubikey-gpg-and-ssh/"
 categories = ["Instruction how I got things running"]
+date = 2026-09-06
 +++
 Last year I fought with my Yubikey to set up GPG keys for signing, encryption as well as authentication for ssh.
 I used this [guide](https://github.com/drduh/YubiKey-Guide) and just wrote down all commands I used

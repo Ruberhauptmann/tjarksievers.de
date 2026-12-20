@@ -10,7 +10,7 @@ import shutil
 import tomllib
 import unicodedata
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from functools import lru_cache
 from pathlib import Path
 from typing import Sequence
@@ -194,7 +194,7 @@ def _note_title(metadata: dict, path: Path, fallback: str) -> str:
     return fallback or path.stem
 
 
-def _note_date(metadata: dict) -> date | None:
+def _note_date(metadata: dict, path: Path | None = None) -> date | None:
     for key in ("date_finished", "date", "published", "created", "lastmod", "modified"):
         value = _metadata_value(metadata, key)
         if isinstance(value, datetime):
@@ -208,6 +208,11 @@ def _note_date(metadata: dict) -> date | None:
                     return date.fromisoformat(match.group(1).replace("/", "-"))
                 except ValueError:
                     pass
+    if path is not None:
+        try:
+            return datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).date()
+        except OSError as error:
+            raise PublishError(f"Could not read modification date for {path}: {error}") from error
     return None
 
 
@@ -441,6 +446,12 @@ def _paper_url(path: Path) -> str | None:
     return None
 
 
+@lru_cache(maxsize=None)
+def _paper_title(path: Path) -> str:
+    metadata, _body = _split_note(path)
+    return _note_title(metadata, path, path.stem)
+
+
 def _is_paper_note(path: Path, vault: Path) -> bool:
     try:
         relative = path.resolve().relative_to(vault.resolve())
@@ -457,6 +468,7 @@ def _transform_obsidian_body(
     note_index: dict[str, list[Path]],
     file_index: dict[str, list[Path]],
     selected_slugs: dict[Path, str],
+    selected_titles: dict[Path, str],
 ) -> tuple[str, list[tuple[Path, str]], str | None]:
     files: list[tuple[Path, str]] = []
     used_names: dict[str, Path] = {}
@@ -486,11 +498,14 @@ def _transform_obsidian_body(
         target, alias, fragment = _split_wiki_target(match.group(2))
         linked_note = _resolve_note(target, vault, note_index)
         if linked_note is not None:
-            slug = selected_slugs.get(linked_note.resolve())
+            resolved = linked_note.resolve()
+            slug = selected_slugs.get(resolved)
             label = alias or linked_note.stem
             if slug:
+                label = selected_titles.get(resolved, label)
                 return f"[{_plain_text(label)}](../{slug}/)"
             if _is_paper_note(linked_note, vault):
+                label = _paper_title(linked_note)
                 paper_url = _paper_url(linked_note)
                 if paper_url:
                     return f"[{_plain_text(label)}](<{paper_url}>)"
@@ -554,13 +569,19 @@ def _plan_obsidian_notes(
         selected.append((source, slug, entry))
 
     selected_slugs = {source.resolve(): slug for source, slug, _entry in selected}
+    selected_titles = {}
+    for source, _slug, entry in selected:
+        metadata, _body = _split_note(source)
+        selected_titles[source.resolve()] = _note_title(
+            metadata, source, entry["alias"] or entry["target"]
+        )
     plan = []
     for source, slug, entry in selected:
         metadata, body = _split_note(source)
         body, files, first_pdf = _transform_obsidian_body(
-            source, body, metadata, vault, note_index, file_index, selected_slugs
+            source, body, metadata, vault, note_index, file_index, selected_slugs, selected_titles
         )
-        title = _note_title(metadata, source, entry["alias"] or entry["target"])
+        title = selected_titles[source.resolve()]
         fields = {
             "title": title,
             "url": f"/notes/{slug}/",
@@ -571,9 +592,9 @@ def _plan_obsidian_notes(
             tags = _metadata_list(_metadata_value(metadata, "topics"))
         if tags:
             fields["tags"] = tags
-        published_date = _note_date(metadata)
+        published_date = _note_date(metadata, source)
         if published_date:
-            fields["date_finished"] = published_date
+            fields["date"] = published_date
         if first_pdf:
             fields["download"] = first_pdf
         plan.append(PlannedNote(slug, files, _frontmatter(fields) + body))

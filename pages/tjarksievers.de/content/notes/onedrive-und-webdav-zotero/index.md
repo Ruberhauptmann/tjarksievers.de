@@ -2,6 +2,7 @@
 title = "OneDrive und WebDAV Zotero"
 url = "/notes/onedrive-und-webdav-zotero/"
 categories = ["Instruction how I got things running"]
+date = 2026-09-06
 +++
 Create koofr Account
 

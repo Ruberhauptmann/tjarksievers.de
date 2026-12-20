@@ -2,8 +2,8 @@
 {{ $note := . }}
 <article class="max-w-prose justify-self-center mx-auto mb-16 px-6 sm:px-4 md:px-0 space-y-2 mt-8 botanical-single">
     <header class="botanical-single-meta">
-        {{ if $note.Params.date_finished }}
-        <p class="botanical-post-date">{{ time.Format "January 2006" $note.Params.date_finished }}</p>
+        {{ if not $note.Date.IsZero }}
+        <p class="botanical-post-date">{{ $note.Date.Format "January 2006" }}</p>
         {{ end }}
         <h1>{{ $note.Title }}</h1>
         {{ with $note.Params.download }}

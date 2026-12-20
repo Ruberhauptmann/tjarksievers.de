@@ -11,8 +11,8 @@
         {{ $note := . }}
         <article class="botanical-post-card">
             <div class="botanical-card-body">
-                {{ if $note.Params.date_finished }}
-                <p class="botanical-post-date">{{ time.Format "January 2006" $note.Params.date_finished }}</p>
+                {{ if not $note.Date.IsZero }}
+                <p class="botanical-post-date">{{ $note.Date.Format "January 2006" }}</p>
                 {{ end }}
                 <h2 class="botanical-post-title"><a href="{{ $note.RelPermalink }}">{{ $note.Title }}</a></h2>
                 <p class="line-clamp-3 text-justify botanical-summary">{{ $note.Summary }}</p>

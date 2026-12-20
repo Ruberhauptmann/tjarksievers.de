@@ -2,5 +2,6 @@
 title = "Fortran"
 url = "/notes/fortran/"
 categories = ["Programming Languages"]
+date = 2026-09-06
 +++
-See Atomic reference note for Modern Fortran Explained for introduction on Fortran.
+See Modern Fortran explained: incorporating Fortran 2018 for introduction on Fortran.

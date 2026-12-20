@@ -2,11 +2,12 @@
 title = "1D Anyons with Arbitrary Statistical Phase"
 url = "/notes/1d-anyons-with-arbitrary-statistical-phase/"
 categories = ["Unsorted"]
+date = 2026-09-06
 download = "Presentation 1D Anyons with Arbitrary Statistical Phase.pdf"
 +++
 References:
-- [Keilmann et.al., Theory paper introducing the concept](<https://doi.org/10.1038/ncomms1353>)
-- [Kwan et.al., Experimental realisation](<https://arxiv.org/abs/2306.01737>)
+- [Statistically induced phase transitions and anyons in 1D optical lattices](<https://doi.org/10.1038/ncomms1353>)
+- [Realization of 1D Anyons with Arbitrary Statistical Phase](<https://arxiv.org/abs/2306.01737>)
 # Theory
 
 # Experimental Realisation

@@ -1,6 +1,8 @@
 import json
+import os
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 
 from publish_notes import PublishError, publish
@@ -104,11 +106,14 @@ class PublishNotesTest(unittest.TestCase):
             "# Scientific Topics\n## General\n- [[Topic]]\n- [[Other|Other alias]]\n",
             encoding="utf-8",
         )
-        (science / "Topic.md").write_text(
+        topic_path = science / "Topic.md"
+        topic_path.write_text(
             "---\nTitle: \"Topic title\"\n---\n"
             "See [[Other]] and [[Private]] and ![[image.png|diagram]] and ![[slides.pdf#page=2]].\n",
             encoding="utf-8",
         )
+        modified = datetime(2024, 1, 1, tzinfo=timezone.utc).timestamp()
+        os.utime(topic_path, (modified, modified))
         (science / "Other.md").write_text("Intro\n# Wrong title\n", encoding="utf-8")
         (science / "Private.md").write_text("Private body\n", encoding="utf-8")
         (attachments / "image.png").write_bytes(b"image")
@@ -119,9 +124,9 @@ class PublishNotesTest(unittest.TestCase):
 
         topic = (self.output / "topic" / "index.md").read_text(encoding="utf-8")
         self.assertIn('title = "Topic title"', topic)
-        self.assertNotIn("date_finished", topic)
+        self.assertIn("date = 2024-01-01", topic)
         self.assertIn('url = "/notes/topic/"', topic)
-        self.assertIn('../other/', topic)
+        self.assertIn('[Other alias](../other/)', topic)
         self.assertIn('Private', topic)
         self.assertIn('![diagram](<image.png>)', topic)
         self.assertIn('<slides.pdf#page=2>', topic)
@@ -152,8 +157,8 @@ class PublishNotesTest(unittest.TestCase):
         self.assertEqual(publish(self.manifest, self.source, self.output), 1)
 
         dated = (self.output / "dated" / "index.md").read_text(encoding="utf-8")
-        self.assertIn("date_finished = 2024-01-02", dated)
-        self.assertIn("[paper2024](<https://arxiv.org/abs/2306.05149>)", dated)
+        self.assertIn("date = 2024-01-02", dated)
+        self.assertIn("[Paper](<https://arxiv.org/abs/2306.05149>)", dated)
         self.assertFalse((self.output / "paper2024").exists())
 
     def test_missing_toc_target_fails_before_clearing_output(self):

@@ -2,6 +2,7 @@
 title = "Room Temperature Superconductors Scandals"
 url = "/notes/room-temperature-superconductors-scandals/"
 categories = ["General"]
+date = 2026-09-06
 +++
 There were two separate incidents of publishing scandals in condensed matter physics. In one, (Ranga Dias, CSH and LuNH),
 
@@ -20,13 +21,13 @@ There is a [Nature article](https://www.nature.com/articles/d41586-024-00716-2) 
 
 Because the papers were published with a very high profile
 
-Sparked (along with the [Majorana Scandals](../majorana-scandals/)) a conversation about scientific conduct in condensed matter physics, availability of data and reproducibility, under the umbrella [FAIR Research](../fair-research-and-data-management/).
+Sparked (along with the [Majorana Scandals](../majorana-scandals/)) a conversation about scientific conduct in condensed matter physics, availability of data and reproducibility, under the umbrella [FAIR Research and Data Management](../fair-research-and-data-management/).
 
 # Sukbae Lee and Ji-Hoon Kim, LK-99
 
 [Nature article](https://www.nature.com/articles/d41586-023-02585-7) about the story.
 
-Niklas published [a paper covering LK-99](<https://doi.org/10.21468/SciPostPhys.15.5.197>) using FLEX and found no room-temperature electronically driven superconductivity in the compound, even under optimised conditions for superconductivity.
+Niklas published [No superconductivity in Pb$_9$Cu$_1$(PO$_4$)$_6$O found in orbital and spin fluctuation exchange calculations](<https://doi.org/10.21468/SciPostPhys.15.5.197>) using FLEX and found no room-temperature electronically driven superconductivity in the compound, even under optimised conditions for superconductivity.
 
 This story tells more things
 

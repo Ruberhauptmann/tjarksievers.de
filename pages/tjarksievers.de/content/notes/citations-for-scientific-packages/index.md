@@ -2,17 +2,18 @@
 title = "Citations for Scientific Packages"
 url = "/notes/citations-for-scientific-packages/"
 categories = ["General"]
+date = 2026-09-06
 +++
-sisl (Atomic calculations?: papiorSisl2023
+sisl (Atomic calculations?: sisl
 
-datalad: [halchenkoDataLadDistributedSystem2021](<https://doi.org/10.21105/joss.03262>)
+datalad: [DataLad: distributed system for joint management of code, data, and their relationship](<https://doi.org/10.21105/joss.03262>)
 
-parasweep: [bachParasweepTemplatebasedUtility2021](<https://doi.org/10.1016/j.softx.2020.100631>)
+parasweep: [parasweep: A template-based utility for generating, dispatching, and post-processing of parameter sweeps](<https://doi.org/10.1016/j.softx.2020.100631>)
 
-pandas: [mckinneyDataStructuresStatistical2010](<https://doi.org/10.25080/Majora-92bf1922-00a>), thepandasdevelopmentteamPandasdevPandasPandas2024
+pandas: [Data Structures for Statistical Computing in Python](<https://doi.org/10.25080/Majora-92bf1922-00a>), pandas-dev/pandas: Pandas
 
-matplotlib: [hunterMatplotlib2DGraphics2007](<https://doi.org/10.1109/MCSE.2007.55>)
+matplotlib: [Matplotlib: A 2D Graphics Environment](<https://doi.org/10.1109/MCSE.2007.55>)
 
-SciPy: [virtanenSciPy10Fundamental2020](<https://doi.org/10.1038/s41592-019-0686-2>)
+SciPy: [SciPy 1.0: fundamental algorithms for scientific computing in Python](<https://doi.org/10.1038/s41592-019-0686-2>)
 
-Petroff Color Sequences: [petroffAccessibleColorSequences2024](<https://arxiv.org/abs/2107.02270>)
+Petroff Color Sequences: [Accessible Color Sequences for Data Visualization](<https://arxiv.org/abs/2107.02270>)
