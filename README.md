@@ -2,17 +2,17 @@
 
 This repository controls the deployment for all the websites I host.
 
-![Workflow](https://github.com/Ruberhauptmann/tjarksievers.de/actions/workflows/publish.yml/badge.svg)
+![Workflow](https://github.com/Ruberhauptmann/tjarksievers.de/actions/workflows/deploy.yml/badge.svg)
 
 ## Overview
 
-Deployment is done via Gitlab CI, using Docker containers to separate the different services running on the server.
+Deployment is done via GitHub Actions, using Docker containers to separate the different services running on the server.
 All the pages can be found under `pages` in respective directories.
-Each page has its own `docker-compose.yml` file, these are added in the `deploy.sh` file to be deployed in a Github action.
+Each page has its own `docker-compose.yml` file; these are added to `deploy.sh`, which is run by the GitHub Actions workflow.
 All pages get deployed on every commit to main.
 
 Current pages under the domain:
-- Landing page with my CV, project showcases and a blog at [tjarksievers.de](https://tjarksievers.de)
+- Landing page with my CV and project showcases at [tjarksievers.de](https://tjarksievers.de)
 - Backend for saboga at [saboga.tjarksievers.de/api](https://saboga.tjarksievers.de/api)
 - Frontend for saboga at [saboga.tjarksievers.de](https://saboga.tjarksievers.de)
 - Example site for the sunflower theme at [sunflower.tjarksievers.de](https://sunflower.tjarksievers.de)
