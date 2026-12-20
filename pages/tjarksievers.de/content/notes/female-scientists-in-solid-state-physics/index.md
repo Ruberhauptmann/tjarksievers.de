@@ -11,7 +11,7 @@ Boston College
 - Dissipation-based approaches to quantum information science
 - Non-Hermitian topological phenomena
 - Chiral phonons in quantum materials and biological systems
-- Spin-dependent phenomena in condensed matter systems. 
+- Spin-dependent phenomena in condensed matter systems.
 ## Nicola Spardin
 
 ## Annica Black-Schaffer
@@ -21,7 +21,7 @@ Uppsala University
 
 ## Ankita
 
-## Andrea Cavalleri 
+## Andrea Cavalleri
 
 A professor at the Max Planck Institute for the Structure and Dynamics of Matter, her research focuses on ultrafast processes in condensed matter systems.
 

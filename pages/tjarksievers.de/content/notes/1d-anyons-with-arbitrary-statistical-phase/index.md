@@ -5,8 +5,8 @@ categories = ["Unsorted"]
 download = "Presentation 1D Anyons with Arbitrary Statistical Phase.pdf"
 +++
 References:
-- Keilmann et.al., Theory paper introducing the concept
-- Kwan et.al., Experimental realisation
+- [Keilmann et.al., Theory paper introducing the concept](<https://doi.org/10.1038/ncomms1353>)
+- [Kwan et.al., Experimental realisation](<https://arxiv.org/abs/2306.01737>)
 # Theory
 
 # Experimental Realisation

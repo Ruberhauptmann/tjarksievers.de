@@ -11,12 +11,12 @@ Handbook: https://handbook.datalad.org/en/latest/
 
 Datalad is  [FAIR Research and Data Management](../fair-research-and-data-management/)
 
-When using Datalad, this paper should be cited.
+When using Datalad, [this paper](<https://doi.org/10.21105/joss.03262>) should be cited.
 
 # Using datalad for cluster calculations
 
 Example workflow:
-- wagnerFAIRlyBigFramework2022
+- [wagnerFAIRlyBigFramework2022](<https://doi.org/10.1101/2021.10.12.464122>)
 
 ## How to start with a ria-store
 

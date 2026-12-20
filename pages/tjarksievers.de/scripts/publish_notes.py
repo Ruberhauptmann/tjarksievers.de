@@ -11,6 +11,7 @@ import tomllib
 import unicodedata
 from dataclasses import dataclass
 from datetime import date, datetime
+from functools import lru_cache
 from pathlib import Path
 from typing import Sequence
 from urllib.parse import quote
@@ -194,17 +195,19 @@ def _note_title(metadata: dict, path: Path, fallback: str) -> str:
 
 
 def _note_date(metadata: dict) -> date | None:
-    for key in ("date_finished", "date", "published"):
+    for key in ("date_finished", "date", "published", "created", "lastmod", "modified"):
         value = _metadata_value(metadata, key)
         if isinstance(value, datetime):
             return value.date()
         if isinstance(value, date):
             return value
-        if isinstance(value, str) and re.match(r"^\d{4}-\d{2}-\d{2}", value.strip()):
-            try:
-                return date.fromisoformat(value.strip()[:10])
-            except ValueError:
-                pass
+        if isinstance(value, str):
+            match = re.match(r"^(\d{4}[-/]\d{2}[-/]\d{2})", value.strip())
+            if match:
+                try:
+                    return date.fromisoformat(match.group(1).replace("/", "-"))
+                except ValueError:
+                    pass
     return None
 
 
@@ -401,6 +404,51 @@ def _plain_text(value: str) -> str:
     return value.replace("[", "\\[").replace("]", "\\]")
 
 
+def _arxiv_from_text(value: str) -> str | None:
+    match = re.search(
+        r"https?://(?:www\.)?arxiv\.org/(?:abs|pdf)/([^\s\)\]>\"']+)",
+        value,
+        re.IGNORECASE,
+    )
+    if match:
+        identifier = match.group(1).rstrip(".,);")
+        return f"https://arxiv.org/abs/{identifier}"
+    match = re.search(r"10\.48550/arXiv\.([^\s\"']+)", value, re.IGNORECASE)
+    if match:
+        return f"https://arxiv.org/abs/{match.group(1).rstrip('.,);')}"
+    return None
+
+
+@lru_cache(maxsize=None)
+def _paper_url(path: Path) -> str | None:
+    metadata, body = _split_note(path)
+    for key in ("arxiv", "arxiv_id", "url", "doi"):
+        value = _metadata_value(metadata, key)
+        if value is not None:
+            arxiv_url = _arxiv_from_text(str(value))
+            if arxiv_url:
+                return arxiv_url
+    arxiv_url = _arxiv_from_text(body)
+    if arxiv_url:
+        return arxiv_url
+
+    url = _metadata_value(metadata, "url")
+    if isinstance(url, str) and url.strip().startswith(("http://", "https://")):
+        return url.strip()
+    doi = _metadata_value(metadata, "doi")
+    if isinstance(doi, str) and doi.strip():
+        return f"https://doi.org/{doi.strip()}"
+    return None
+
+
+def _is_paper_note(path: Path, vault: Path) -> bool:
+    try:
+        relative = path.resolve().relative_to(vault.resolve())
+    except ValueError:
+        return False
+    return relative.parts[:2] in {("03 Resources", "Paper"), ("03 Resources", "Textbooks")}
+
+
 def _transform_obsidian_body(
     note: Path,
     body: str,
@@ -442,6 +490,10 @@ def _transform_obsidian_body(
             label = alias or linked_note.stem
             if slug:
                 return f"[{_plain_text(label)}](../{slug}/)"
+            if _is_paper_note(linked_note, vault):
+                paper_url = _paper_url(linked_note)
+                if paper_url:
+                    return f"[{_plain_text(label)}](<{paper_url}>)"
             return _plain_text(label)
 
         attachment = _resolve_file(target, note, vault, file_index)
@@ -471,7 +523,8 @@ def _transform_obsidian_body(
             transformed.append(OBSIDIAN_LINK.sub(replace, line))
         else:
             transformed.append(line)
-    return "".join(transformed), files, first_pdf
+    text = re.sub(r"[ \t]+(?=\r?$)", "", "".join(transformed), flags=re.MULTILINE)
+    return text, files, first_pdf
 
 
 def _plan_obsidian_notes(

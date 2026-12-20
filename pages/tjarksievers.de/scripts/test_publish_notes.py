@@ -119,6 +119,7 @@ class PublishNotesTest(unittest.TestCase):
 
         topic = (self.output / "topic" / "index.md").read_text(encoding="utf-8")
         self.assertIn('title = "Topic title"', topic)
+        self.assertNotIn("date_finished", topic)
         self.assertIn('url = "/notes/topic/"', topic)
         self.assertIn('../other/', topic)
         self.assertIn('Private', topic)
@@ -131,6 +132,29 @@ class PublishNotesTest(unittest.TestCase):
         other = (self.output / "other" / "index.md").read_text(encoding="utf-8")
         self.assertIn('title = "Other alias"', other)
         self.assertFalse((self.output / "private").exists())
+
+    def test_explicit_dates_and_paper_links(self):
+        vault = self.root / "vault"
+        resources = vault / "03 Resources"
+        papers = resources / "Paper"
+        papers.mkdir(parents=True)
+        (resources / "Overview over my notes.md").write_text("- [[Dated]]\n", encoding="utf-8")
+        (resources / "Dated.md").write_text(
+            "---\ndate: 2024/01/02\n---\nSee [[paper2024]].\n",
+            encoding="utf-8",
+        )
+        (papers / "paper2024.md").write_text(
+            "---\nTitle: \"Paper\"\nURL: http://arxiv.org/abs/2306.05149\n---\n",
+            encoding="utf-8",
+        )
+        self.set_obsidian(vault)
+
+        self.assertEqual(publish(self.manifest, self.source, self.output), 1)
+
+        dated = (self.output / "dated" / "index.md").read_text(encoding="utf-8")
+        self.assertIn("date_finished = 2024-01-02", dated)
+        self.assertIn("[paper2024](<https://arxiv.org/abs/2306.05149>)", dated)
+        self.assertFalse((self.output / "paper2024").exists())
 
     def test_missing_toc_target_fails_before_clearing_output(self):
         vault = self.root / "vault"

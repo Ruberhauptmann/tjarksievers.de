@@ -5,7 +5,7 @@ categories = ["Instruction how I got things running"]
 +++
 Last year I fought with my Yubikey to set up GPG keys for signing, encryption as well as authentication for ssh.
 I used this [guide](https://github.com/drduh/YubiKey-Guide) and just wrote down all commands I used
-Especially for things concerning safety of keys and edge cases, 
+Especially for things concerning safety of keys and edge cases,
 
 Important! This is only possible on smart card enabled keys! Not on the blue security keys.
 
@@ -16,7 +16,7 @@ gpg —edit-card
 
 Create main key (default value, 4096, no expire):
 ```
-gpg —expert --full-generate-key 
+gpg —expert --full-generate-key
 ```
 
 Create subkeys for S, A (expire after like a year or something):
