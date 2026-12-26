@@ -47,8 +47,6 @@ See [Modern Fortran explained: incorporating Fortran 2018](../metcalfmodernfortr
 *Related topics in the vault: what this note explains, and what it needs.*
 
 - [Modern Fortran explained: incorporating Fortran 2018](../metcalfmodernfortranexplained2018/): companion textbook, see its "Chapters still to read" for progress
-- [Useful SLURM commands](../useful-slurm-commands/): Fortran codes run on HPC clusters
-
 
 ---
 

@@ -1644,7 +1644,6 @@ Fortran has a rich set of facilities for I/O.
 
 ## Related topics
 - [Fortran](../fortran/)
-- [Useful SLURM commands](../useful-slurm-commands/): Fortran codes run on HPC clusters
 
 ## Flashcards
 *Spaced repetition: add `flashcards` to the note's tags in frontmatter to activate the plugin, then write cards as `Question::Answer` (or multi-line with `?` on its own line).*
