@@ -1,9 +1,9 @@
 +++
 title = "Modern Fortran explained: incorporating Fortran 2018"
 url = "/notes/metcalfmodernfortranexplained2018/"
-categories = ["Notes on Textbooks and Papers"]
-date = 2026-12-20
-lastmod = 2026-12-20
+categories = ["Textbooks"]
+date = 2026-12-26
+lastmod = 2026-12-26
 +++
 
 URL:
@@ -1613,3 +1613,13 @@ Fortran has a rich set of facilities for I/O.
 
 # Chapter 18: Floating-point exception handling
 
+
+## Chapters and notes
+*Per-chapter notes, worked sections, highlights.*
+
+### Chapter
+
+## Why I use this book
+*Which topic notes build on it, which chapters matter for them.*
+
+-

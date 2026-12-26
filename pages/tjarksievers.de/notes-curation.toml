@@ -1,6 +1,6 @@
 # Lecture notes are selected by source folder name.
 notes = [
-  "PHY-MV-LP-E41 - Quantum Computing and Information"
+  "PHY-MV-FN-T35 - Computational Physics"
 ]
 
 # Obsidian notes are selected by the wiki-links in this vault note.
