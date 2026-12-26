@@ -11,9 +11,7 @@ lastmod = 2026-12-26
 ## Summary and high-level thoughts
 *My Fortran reference book, worked through chapter by chapter as the basis of [Fortran](../fortran/).*
 
-
 ## Chapters and notes
-*Per-chapter notes, worked sections, highlights, and exercises.*
 
 # Chapter 1: Whence Fortran?
 
@@ -1621,7 +1619,6 @@ Fortran has a rich set of facilities for I/O.
 # Chapter 18: Floating-point exception handling
 
 ## Chapters still to read
-*What is missing: chapters not started, sections left as stubs, TODOs.*
 
 - [ ] Chapter 3: `TODO: some things missing` (scalar logical expressions)
 - [ ] Chapter 7: Array features (partially worked)
@@ -1636,15 +1633,11 @@ Fortran has a rich set of facilities for I/O.
 ## Questions
 
 ## Why I use this book
-*Which topic notes build on it, which chapters matter for them.*
 
 - Basis of [Fortran](../fortran/): worked through chapter by chapter, with exercises and solutions
 
 ## Related topics
 - [Fortran](../fortran/)
-
-## Flashcards
-*Spaced repetition: add `flashcards` to the note's tags in frontmatter to activate the plugin, then write cards as `Question::Answer` (or multi-line with `?` on its own line).*
 
 ## References
 -

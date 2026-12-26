@@ -318,6 +318,79 @@ class PublishNotesTest(unittest.TestCase):
         plain = (self.output / "plain-note" / "index.md").read_text(encoding="utf-8")
         self.assertNotIn("summary =", plain)
 
+    def test_strips_flashcard_sections_from_obsidian_notes(self):
+        vault = self.root / "vault"
+        resources = vault / "03 Resources"
+        resources.mkdir(parents=True)
+        (resources / "Overview over my notes.md").write_text("- [[Topic]]\n", encoding="utf-8")
+        (resources / "Topic.md").write_text(
+            "Intro with [[Other]].\n"
+            "\n"
+            "---\n"
+            "\n"
+            "## Flashcards\n"
+            "\n"
+            "Question one::Answer one\n"
+            "<!--SR:!2026-12-28,2,230-->\n"
+            "\n"
+            "### Nested\n"
+            "Deep card::Deep answer\n"
+            "\n"
+            "---\n"
+            "\n"
+            "## References\n"
+            "- [[Other]]: alias\n"
+            "\n"
+            "```\n"
+            "## Flashcards\n"
+            "```\n",
+            encoding="utf-8",
+        )
+        (resources / "Other.md").write_text("Other body\n", encoding="utf-8")
+        self.set_obsidian(vault)
+
+        self.assertEqual(publish(self.manifest, self.source, self.output), 2)
+
+        topic = (self.output / "topic" / "index.md").read_text(encoding="utf-8")
+        self.assertIn("Intro with [Other](../other/)", topic)
+        self.assertNotIn("Flashcards\n\nQuestion", topic)
+        self.assertNotIn("Question one", topic)
+        self.assertNotIn("::", topic)
+        self.assertNotIn("<!--SR:", topic)
+        self.assertNotIn("Deep card", topic)
+        # The horizontal rule above the removed section goes with it.
+        self.assertNotIn("---\n\n## References", topic)
+        self.assertIn("## References", topic)
+        self.assertIn("- [Other](../other/)", topic)
+        # A heading inside a code fence is not a section heading.
+        self.assertIn("```\n## Flashcards\n```", topic)
+
+    def test_strips_lernkarten_section_at_end_of_note(self):
+        vault = self.root / "vault"
+        resources = vault / "03 Resources"
+        resources.mkdir(parents=True)
+        (resources / "Overview over my notes.md").write_text("- [[Recipe]]\n", encoding="utf-8")
+        (resources / "Recipe.md").write_text(
+            "Body text.\n"
+            "\n"
+            "---\n"
+            "\n"
+            "## Lernkarten\n"
+            "\n"
+            "Frage::Antwort\n",
+            encoding="utf-8",
+        )
+        self.set_obsidian(vault)
+
+        self.assertEqual(publish(self.manifest, self.source, self.output), 1)
+
+        recipe = (self.output / "recipe" / "index.md").read_text(encoding="utf-8")
+        self.assertIn("Body text.", recipe)
+        self.assertNotIn("Lernkarten", recipe)
+        self.assertNotIn("Frage", recipe)
+        self.assertNotIn("---", recipe)
+        self.assertTrue(recipe.endswith("Body text.\n"))
+
     def test_parse_simple_yaml_block_scalar_keeps_dash_lines(self):
         parsed = _parse_simple_yaml(
             "summary: >-\n  first line\n  - not a list item\nkey: value\n"

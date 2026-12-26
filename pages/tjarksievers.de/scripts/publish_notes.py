@@ -22,6 +22,9 @@ SITE_DIR = Path(__file__).resolve().parents[1]
 PRESERVED_OUTPUT_FILES = {"_index.md", ".gitignore"}
 OBSIDIAN_LINK = re.compile(r"(!?)\[\[([^\]]+)\]\]")
 IMAGE_SUFFIXES = {".gif", ".jpeg", ".jpg", ".png", ".svg", ".webp"}
+HEADING = re.compile(r"^(#{1,6})\s")
+FLASHCARD_HEADING = re.compile(r"^(#{1,6})\s+(?:flashcards|lernkarten)\s*$", re.IGNORECASE)
+HORIZONTAL_RULE = {"---", "***", "___"}
 
 
 class PublishError(Exception):
@@ -534,6 +537,56 @@ def _paper_url(path: Path) -> str | None:
     return None
 
 
+def _strip_flashcard_sections(body: str) -> str:
+    """Remove flashcard sections (spaced-repetition cards) from a note body.
+
+    A section runs from a "Flashcards"/"Lernkarten" heading up to the next
+    heading of the same or higher level, including the horizontal rule above
+    the heading. Headings inside code fences are left untouched.
+    """
+    output: list[str] = []
+    fence = None
+    skip_level = 0
+    for line in body.splitlines(keepends=True):
+        fence_match = re.match(r"^\s*(`{3,}|~{3,})", line)
+        if fence_match:
+            marker = fence_match.group(1)
+            if fence is None:
+                fence = marker
+            elif fence == marker:
+                fence = None
+        elif fence is None:
+            heading = HEADING.match(line)
+            if heading is not None:
+                level = len(heading.group(1))
+                if skip_level:
+                    if level <= skip_level:
+                        skip_level = 0
+                        output.append(line)
+                    continue
+                if FLASHCARD_HEADING.match(line):
+                    skip_level = level
+                    while output and not output[-1].strip():
+                        output.pop()
+                    if output and output[-1].strip() in HORIZONTAL_RULE:
+                        output.pop()
+                        while output and not output[-1].strip():
+                            output.pop()
+                    if output:
+                        output.append("\n")
+                    continue
+                output.append(line)
+                continue
+        if skip_level:
+            continue
+        output.append(line)
+    text = "".join(output)
+    if skip_level and text.strip():
+        # The flashcard section ran to the end of the note.
+        text = text.rstrip("\n") + "\n"
+    return text
+
+
 def _transform_obsidian_body(
     note: Path,
     body: str,
@@ -544,6 +597,7 @@ def _transform_obsidian_body(
     selected_slugs: dict[Path, str],
     selected_titles: dict[Path, str],
 ) -> tuple[str, list[tuple[Path, str]], str | None]:
+    body = _strip_flashcard_sections(body)
     files: list[tuple[Path, str]] = []
     used_names: dict[str, Path] = {}
     first_pdf = None
