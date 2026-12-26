@@ -5,7 +5,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from publish_notes import PublishError, publish
+from publish_notes import PublishError, _parse_simple_yaml, publish
 
 
 class PublishNotesTest(unittest.TestCase):
@@ -285,6 +285,45 @@ class PublishNotesTest(unittest.TestCase):
         self.assertIn('categories = ["References"]', paper)
         self.assertIn('build = {list = "never", render = "always"}', paper)
         self.assertIn('link = "https://doi.org/10.1234/test"', paper)
+
+    def test_summary_frontmatter_is_carried_over(self):
+        vault = self.root / "vault"
+        resources = vault / "03 Resources"
+        books = resources / "Textbooks"
+        books.mkdir(parents=True)
+        (resources / "Overview over my notes.md").write_text(
+            "- [[Book note]]\n- [[Quoted note]]\n- [[Plain note]]\n",
+            encoding="utf-8",
+        )
+        (books / "Book note.md").write_text(
+            "---\nTitle: \"Book note\"\ntype:\n  - textbook\n"
+            "summary: >-\n"
+            "  My reference book, worked through\n"
+            "  chapter by chapter.\n---\nBook body\n",
+            encoding="utf-8",
+        )
+        (resources / "Quoted note.md").write_text(
+            "---\nsummary: \"A quoted one-liner.\"\n---\nQuoted body\n",
+            encoding="utf-8",
+        )
+        (resources / "Plain note.md").write_text("Plain body\n", encoding="utf-8")
+        self.set_obsidian(vault)
+
+        self.assertEqual(publish(self.manifest, self.source, self.output), 3)
+
+        book = (self.output / "book-note" / "index.md").read_text(encoding="utf-8")
+        self.assertIn('summary = "My reference book, worked through chapter by chapter."', book)
+        quoted = (self.output / "quoted-note" / "index.md").read_text(encoding="utf-8")
+        self.assertIn('summary = "A quoted one-liner."', quoted)
+        plain = (self.output / "plain-note" / "index.md").read_text(encoding="utf-8")
+        self.assertNotIn("summary =", plain)
+
+    def test_parse_simple_yaml_block_scalar_keeps_dash_lines(self):
+        parsed = _parse_simple_yaml(
+            "summary: >-\n  first line\n  - not a list item\nkey: value\n"
+        )
+        self.assertEqual(parsed["summary"], "first line - not a list item")
+        self.assertEqual(parsed["key"], "value")
 
     def test_missing_toc_target_fails_before_clearing_output(self):
         vault = self.root / "vault"

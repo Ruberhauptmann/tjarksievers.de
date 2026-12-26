@@ -60,6 +60,12 @@ for name, s in d["services"].items():
 echo "Building and pushing images in parallel..."
 pids=()
 while IFS=$'\t' read -r svc image ctx dockerfile; do
+  # Tags are immutable (they are the git tree hash of the build context), so
+  # if the tag is already in the registry the image does not need rebuilding.
+  if docker buildx imagetools inspect "$image" >/dev/null 2>&1; then
+    echo "image $image already in registry, skipping build"
+    continue
+  fi
   # Cache ref is the image name without its tag, plus the fixed "buildcache"
   # tag (a reference like name:<tag>:buildcache would be invalid).
   cache_ref="${image%%:*}:buildcache"
@@ -85,6 +91,10 @@ fi
 
 services=$(printf '%s\n' "$build_list" | cut -f1)
 
+# Remember which saboga-api image is running before up -d, so migrations can
+# be skipped when the image did not change (migrations ship with the image).
+running_api_image=$(docker --context=production inspect --format '{{.Config.Image}}' saboga-api 2>/dev/null || true)
+
 echo "Pulling images on the server..."
 docker --context=production compose pull $services
 
@@ -93,5 +103,13 @@ echo "Deploying..."
 # that are stopped, so unchanged services are not restarted.
 docker --context=production compose up -d
 
-echo "Migrating database..."
-docker --context=production compose run --rm saboga-manage python manage.py migrate
+wanted_api_image=$(docker compose config --format json | python3 -c '
+import json, sys
+print(json.load(sys.stdin)["services"]["saboga-api"].get("image", ""))
+')
+if [ -n "$running_api_image" ] && [ "$running_api_image" = "$wanted_api_image" ]; then
+  echo "saboga-api image unchanged ($wanted_api_image), skipping migrations"
+else
+  echo "Migrating database..."
+  docker --context=production compose run --rm saboga-manage python manage.py migrate
+fi

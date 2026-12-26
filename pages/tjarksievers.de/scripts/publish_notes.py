@@ -131,15 +131,69 @@ def _parse_yaml_scalar(value: str):
     return value
 
 
+_BLOCK_SCALAR = re.compile(r"^([>|])([+-]?\d?|\d?[+-]?)$")
+
+
+def _parse_block_scalar(lines: list[str], start: int, style: str, chomping: str) -> tuple[str, int]:
+    """Collect an indented YAML block scalar; return (text, index of the next unconsumed line)."""
+    collected = []
+    index = start
+    while index < len(lines):
+        line = lines[index]
+        if line.strip() and not line[:1].isspace():
+            break
+        collected.append(line)
+        index += 1
+    indent = None
+    for line in collected:
+        if line.strip():
+            indent = len(line) - len(line.lstrip())
+            break
+    content = []
+    for line in collected:
+        if not line.strip():
+            content.append("")
+        elif indent is not None and len(line) >= indent:
+            content.append(line[indent:])
+        else:
+            content.append(line.lstrip())
+    if style == "|":
+        text = "\n".join(content)
+    else:
+        # Folded style: a newline between two non-empty lines becomes a space,
+        # a blank line becomes a newline.
+        text = ""
+        previous_nonempty = False
+        for line in content:
+            if line == "":
+                text += "\n"
+                previous_nonempty = False
+            else:
+                if previous_nonempty:
+                    text += " "
+                text += line
+                previous_nonempty = True
+    if chomping == "-":
+        text = text.rstrip("\n")
+    elif chomping != "+" and text.strip():
+        text = text.rstrip("\n") + "\n"
+    return text, index
+
+
 def _parse_simple_yaml(text: str) -> dict:
     """Parse the top-level YAML fields used by Obsidian/Zotero notes.
 
-    This intentionally handles scalar fields and simple lists without requiring
-    a third-party YAML package. Hugo remains responsible for rendering the body.
+    This intentionally handles scalar fields, block scalars, and simple lists
+    without requiring a third-party YAML package. Hugo remains responsible for
+    rendering the body.
     """
     result = {}
     current_key = None
-    for raw_line in text.splitlines():
+    lines = text.splitlines()
+    index = 0
+    while index < len(lines):
+        raw_line = lines[index]
+        index += 1
         if not raw_line.strip() or raw_line.lstrip().startswith("#"):
             continue
         if raw_line[:1].isspace():
@@ -154,7 +208,13 @@ def _parse_simple_yaml(text: str) -> dict:
             continue
         key = match.group(1).strip()
         value = match.group(2).strip()
-        result[key] = _parse_yaml_scalar(value) if value else None
+        block = _BLOCK_SCALAR.match(value)
+        if block:
+            indicators = block.group(2)
+            chomping = next((char for char in indicators if char in "+-"), "")
+            result[key], index = _parse_block_scalar(lines, index, block.group(1), chomping)
+        else:
+            result[key] = _parse_yaml_scalar(value) if value else None
         current_key = key
     return result
 
@@ -679,6 +739,9 @@ def _plan_obsidian_notes(
             tags = _metadata_list(_metadata_value(metadata, "topics"))
         if tags:
             fields["tags"] = tags
+        summary = _metadata_value(metadata, "summary")
+        if isinstance(summary, str) and summary.strip():
+            fields["summary"] = summary.strip()
         published_date = _note_date(metadata, source)
         if published_date:
             fields["date"] = published_date

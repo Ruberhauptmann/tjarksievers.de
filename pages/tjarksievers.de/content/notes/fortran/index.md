@@ -2,6 +2,7 @@
 title = "Fortran"
 url = "/notes/fortran/"
 categories = ["Software"]
+summary = "Fortran as the compiled workhorse for the numerical side of my physics codes, learned through Modern Fortran Explained: the book note carries the worked chapters and exercise solutions, this note keeps the language knowledge overview and links to it."
 date = 2026-12-26
 lastmod = 2026-12-26
 +++

@@ -2,6 +2,7 @@
 title = "Modern Fortran explained: incorporating Fortran 2018"
 url = "/notes/metcalfmodernfortranexplained2018/"
 categories = ["Textbook"]
+summary = "My Fortran reference book, worked through chapter by chapter as the basis of the Fortran topic."
 date = 2026-12-26
 lastmod = 2026-12-26
 +++
