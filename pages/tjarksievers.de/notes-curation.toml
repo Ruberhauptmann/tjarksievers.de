@@ -6,3 +6,11 @@ notes = [
 # Obsidian notes are selected by the wiki-links in this vault note.
 obsidian_vault = "/Users/tjark/Library/CloudStorage/ProtonDrive-tjarksievers@protonmail.com-folder/Privat"
 obsidian_toc = "03 Resources/Overview over my notes.md"
+
+# Each published note's category comes from its own folder under the TOC's
+# directory (TOC headings provide the display names), not from the note that
+# links to it. Atomic reference notes in `reference_folder` are pulled in like
+# any linked note, but all share `reference_category` and are hidden from the
+# notes overview and taxonomy lists (still rendered, so links resolve).
+reference_folder = "Paper"
+reference_category = "References"

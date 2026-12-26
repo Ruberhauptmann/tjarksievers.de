@@ -1,7 +1,7 @@
 +++
 title = "Useful SLURM commands"
 url = "/notes/useful-slurm-commands/"
-categories = ["Textbooks"]
+categories = ["Software and Tooling"]
 tags = ["flashcards/tools"]
 date = 2026-12-26
 lastmod = 2026-12-26

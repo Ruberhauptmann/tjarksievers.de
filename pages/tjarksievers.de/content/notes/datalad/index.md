@@ -1,7 +1,7 @@
 +++
 title = "Datalad"
 url = "/notes/datalad/"
-categories = ["Textbooks"]
+categories = ["Software and Tooling"]
 tags = ["flashcards/tools"]
 date = 2026-12-26
 lastmod = 2026-12-26
@@ -47,7 +47,7 @@ DataLad is the tool side of [FAIR Research and Data Management](../fair-research
 
 ### Using datalad for cluster calculations
 Example workflow:
-- [FAIRly big: A framework for computationally reproducible processing of large-scale data](<https://doi.org/10.1101/2021.10.12.464122>)
+- [FAIRly big: A framework for computationally reproducible processing of large-scale data](../wagnerfairlybigframework2022/)
 
 ### How to start with a ria-store
 Creating an empty RIA store:
@@ -112,5 +112,5 @@ What does an empty RIA store need besides its directory?::The layout marker and 
 ---
 
 ## References
-- [DataLad: distributed system for joint management of code, data, and their relationship](<https://doi.org/10.21105/joss.03262>)
+- [DataLad: distributed system for joint management of code, data, and their relationship](../halchenkodataladdistributedsystem2021/)
 - Handbook: https://handbook.datalad.org/en/latest/

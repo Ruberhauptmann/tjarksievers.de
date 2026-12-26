@@ -1,7 +1,7 @@
 +++
 title = "Majorana Scandals"
 url = "/notes/majorana-scandals/"
-categories = ["Textbooks"]
+categories = ["Science Topics"]
 date = 2026-12-26
 lastmod = 2026-12-26
 +++

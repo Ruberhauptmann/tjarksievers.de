@@ -24,7 +24,7 @@ I always follow [Many-Body Quantum Theory in Condensed Matter Physics: An Introd
 - [ ] Where does the superfluid weight / stiffness come from as a Green's function object? (→ )
 
 ### Remaining to do / to understand
-- Where does SparseIR fit in? Relationship to TRIQS, see Niklas' talk `240618_Witt_Low-rank_GF.pdf` and [sparse-ir: Optimal compression and sparse sampling of many-body propagators](<https://doi.org/10.1016/j.softx.2022.101266>) (also in [DMFT](../dmft/)).
+- Where does SparseIR fit in? Relationship to TRIQS, see Niklas' talk `240618_Witt_Low-rank_GF.pdf` and [sparse-ir: Optimal compression and sparse sampling of many-body propagators](../wallerbergersparseiroptimalcompression2023/) (also in [DMFT](../dmft/)).
 - Anomalous Green's functions ($F$, $F^\dagger$ from the expectation value $\langle c c \rangle$) and Nambu / Gor'kov formalism: to understand, working notes in [Many-Body Quantum Theory in Condensed Matter Physics: An Introduction](../bruusmanybodyquantumtheory2004/).
 
 ---
@@ -95,6 +95,7 @@ When other sources join (Coleman, papers), their working notes live in their own
 Define the retarded Green's function for fermions.::$G^R(\mathbf{k},t) = -i\theta(t)\langle \{ c_{\mathbf{k}}(t), c_{\mathbf{k}}^\dagger \} \rangle$. The $\theta(t)$ enforces causality: response only after the perturbation.
 
 Define the advanced Green's function in terms of the retarded one.::$G^A = (G^R)^\dagger$, zero for $t > t'$.
+<!--SR:!2026-12-28,2,230-->
 
 Define the greater and lesser Green's functions.::$G^>(t) = -i\langle c(t) c^\dagger \rangle$ and $G^<(t) = +i\langle c^\dagger c(t) \rangle$: the empty and the occupied part of the spectrum.
 
@@ -109,8 +110,10 @@ How do $G^<$ and $G^>$ weight the spectral function?::$i G^<(\mathbf{k},\omega) 
 In the quasiparticle picture, what sets the energy and what sets the lifetime?::Energy from the pole condition $\omega - \epsilon_{\mathbf{k}} + \mu - \mathrm{Re}\,\Sigma^R(\omega) = 0$, lifetime (inverse) from $-2\,\mathrm{Im}\,\Sigma^R$.
 
 Why is imaginary time natural at finite temperature?::The density operator $e^{-\beta H}$ is evolution in imaginary time; anti-periodicity of the fermionic $\mathcal{G}(\tau)$ quantizes the Matsubara frequencies $\omega_n = (2n+1)\pi/\beta$.
+<!--SR:!2026-12-27,1,210-->
 
 How do you read off the particle number from a Matsubara Green's function?::$n = \langle c^\dagger c \rangle = \mathcal{G}(\tau = 0^-)$.
+<!--SR:!2026-12-26,0,230-->
 
 Why does DMFT compute Matsubara functions instead of $G^R$ directly?::Imaginary-time numerics (QMC) are stable: exponential damping instead of oscillations, discrete $i\omega_n$ instead of a continuum. Getting $G^R$ requires the ill-posed analytic continuation, which SparseIR makes cheap.
 
@@ -120,6 +123,6 @@ Equation of motion vs. Feynman diagrams: what does each buy you?::Same physics, 
 
 ## References
 - [Many-Body Quantum Theory in Condensed Matter Physics: An Introduction](../bruusmanybodyquantumtheory2004/): Ch. 8 (real-time GFs), Ch. 9 (EOM), Ch. 11 (Matsubara), Ch. 12 (Feynman diagrams), Ch. 15 (superconductivity, Nambu)
-- Introduction to Many-Body Physics: gentler complementary exposition of the same material
-- [Dynamical mean-field theory of strongly correlated fermion systems and the limit of infinite dimensions](<https://doi.org/10.1103/RevModPhys.68.13>): the reference where all of this becomes a method
-- [sparse-ir: Optimal compression and sparse sampling of many-body propagators](<https://doi.org/10.1016/j.softx.2022.101266>): how the Matsubara GF is represented efficiently in modern codes
+- [Introduction to Many-Body Physics](../colemanintroductionmanybodyphysics2015/): gentler complementary exposition of the same material
+- [Dynamical mean-field theory of strongly correlated fermion systems and the limit of infinite dimensions](../georgesdynamicalmeanfieldtheory1996/): the reference where all of this becomes a method
+- [sparse-ir: Optimal compression and sparse sampling of many-body propagators](../wallerbergersparseiroptimalcompression2023/): how the Matsubara GF is represented efficiently in modern codes

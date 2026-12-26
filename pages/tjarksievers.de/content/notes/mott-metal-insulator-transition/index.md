@@ -51,4 +51,4 @@ lastmod = 2026-12-26
 ---
 
 ## References
-- The Mott Metal-Insulator Transition: Models and Methods
+- [The Mott Metal-Insulator Transition: Models and Methods](../gebhardmottmetalinsulatortransition1997/)

@@ -1,7 +1,7 @@
 +++
 title = "Superconductivity with finite-momentum pairing"
 url = "/notes/superconductivity-with-finite-momentum-pairing/"
-categories = ["Textbooks"]
+categories = ["Science Topics"]
 date = 2026-12-26
 lastmod = 2026-12-26
 +++
@@ -52,5 +52,5 @@ Paper from Annnicas group about the connection between finite-momentum and finit
 ---
 
 ## References
-- Review about FFLO state: [The Fulde–Ferrell–Larkin–Ovchinnikov state for ultracold fermions in lattice and harmonic potentials: a review](<https://doi.org/10.1088/1361-6633/aaa4ad>)
+- Review about FFLO state: [The Fulde–Ferrell–Larkin–Ovchinnikov state for ultracold fermions in lattice and harmonic potentials: a review](../kinnunenfuldeferrelllarkin2018/)
 - chakrabortyInterplayFiniteenergyFinitemomentum2022

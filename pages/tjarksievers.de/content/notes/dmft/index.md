@@ -1,7 +1,7 @@
 +++
 title = "DMFT"
 url = "/notes/dmft/"
-categories = ["Textbooks"]
+categories = ["Science Topics"]
 date = 2026-12-26
 lastmod = 2026-12-26
 download = "240604_Bremer_Zwischenvortrag.pdf"
@@ -24,10 +24,10 @@ download = "240604_Bremer_Zwischenvortrag.pdf"
 *Plain language first, formulas only where they carry the idea.*
 
 There are cases where the approximations might not be valid:
-- [Adequacy of the dynamical mean field theory for low density and Dirac materials](<https://doi.org/10.1103/PhysRevB.109.115154>)
+- [Adequacy of the dynamical mean field theory for low density and Dirac materials](../muadequacydynamicalmean2024/)
 
 Computational implementation:
-[sparse-ir: Optimal compression and sparse sampling of many-body propagators](<https://doi.org/10.1016/j.softx.2022.101266>)
+[sparse-ir: Optimal compression and sparse sampling of many-body propagators](../wallerbergersparseiroptimalcompression2023/)
 
 ---
 
@@ -57,16 +57,16 @@ Computational implementation:
 ---
 
 ## References
-- Comprehensive review by Georges et. al. [Dynamical mean-field theory of strongly correlated fermion systems and the limit of infinite dimensions](<https://doi.org/10.1103/RevModPhys.68.13>)
+- Comprehensive review by Georges et. al. [Dynamical mean-field theory of strongly correlated fermion systems and the limit of infinite dimensions](../georgesdynamicalmeanfieldtheory1996/)
 - Lara had a nice representation in her M.Sc. half time talk: [240604_Bremer_Zwischenvortrag](<240604_Bremer_Zwischenvortrag.pdf#page=6>)
 - Jülich autumn schools 2018 and 2022 had DMFT as big topics, see:
-  - Why Calculate in Infinite Dimensions?
-  - LDA+DMFT for Strongly Correlated Materials
-  - Cluster Extensions of Dynamical Mean-Field Theory
-  - Quantum Monte Carlo Impurity Solvers
-  - The Foundations of Dynamical Mean-Field Theory
-  - Dynamical Mean-Field and Dynamical Cluster Approximation Based Theory of Superconductivity
-  - The Physics of Quantum Impurity Models
-  - From Materials to Models: Deriving Insight from Bands
-- Niklas code is based on: [Efficient DMFT-simulation of the Holstein-Hubbard Model](<https://arxiv.org/abs/cond-mat/0701730>) and [Ordered phases in the Holstein-Hubbard model: Interplay of strong Coulomb interaction and electron-phonon coupling](<https://arxiv.org/abs/1305.5771>) ()
+  - [Why Calculate in Infinite Dimensions?](../vollhardtwhycalculateinfinite/)
+  - [LDA+DMFT for Strongly Correlated Materials](../lichtensteinldadmftstrongly2022/)
+  - [Cluster Extensions of Dynamical Mean-Field Theory](../potthoffclusterextensionsdynamical2018/)
+  - [Quantum Monte Carlo Impurity Solvers](../wernerquantummontecarlo/)
+  - [The Foundations of Dynamical Mean-Field Theory](../kollarfoundationsdynamicalmeanfield2018/)
+  - [Dynamical Mean-Field and Dynamical Cluster Approximation Based Theory of Superconductivity](../maierdynamicalmeanfielddynamical2018/)
+  - [The Physics of Quantum Impurity Models](../vondelftphysicsquantumimpurity2022/)
+  - [From Materials to Models: Deriving Insight from Bands](../andersenmaterialsmodelsderiving2018/)
+- Niklas code is based on: [Efficient DMFT-simulation of the Holstein-Hubbard Model](../wernerefficientdmftsimulationholsteinhubbard2007/) and [Ordered phases in the Holstein-Hubbard model: Interplay of strong Coulomb interaction and electron-phonon coupling](../murakamiorderedphasesholsteinhubbard2013/) ()
 - Niklas' talk on low-rank Green's functions: [240618_Witt_Low-rank_GF](<240618_Witt_Low-rank_GF.pdf>)

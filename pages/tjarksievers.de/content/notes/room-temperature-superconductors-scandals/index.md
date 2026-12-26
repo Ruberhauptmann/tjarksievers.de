@@ -1,7 +1,7 @@
 +++
 title = "Room Temperature Superconductors Scandals"
 url = "/notes/room-temperature-superconductors-scandals/"
-categories = ["Textbooks"]
+categories = ["Science Topics"]
 date = 2026-12-26
 lastmod = 2026-12-26
 +++
@@ -39,7 +39,7 @@ Because the papers were published with a very high profile
 ### Sukbae Lee and Ji-Hoon Kim, LK-99
 [Nature article](https://www.nature.com/articles/d41586-023-02585-7) about the story.
 
-Niklas published [No superconductivity in Pb$_9$Cu$_1$(PO$_4$)$_6$O found in orbital and spin fluctuation exchange calculations](<https://doi.org/10.21468/SciPostPhys.15.5.197>) using FLEX and found no room-temperature electronically driven superconductivity in the compound, even under optimised conditions for superconductivity.
+Niklas published [No superconductivity in Pb$_9$Cu$_1$(PO$_4$)$_6$O found in orbital and spin fluctuation exchange calculations](../wittnosuperconductivitypb2023/) using FLEX and found no room-temperature electronically driven superconductivity in the compound, even under optimised conditions for superconductivity.
 
 This story tells more things
 

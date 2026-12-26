@@ -98,5 +98,5 @@ This describes a bosons with an occupation dependent hopping for hopping from ri
 ---
 
 ## References
-- [Statistically induced phase transitions and anyons in 1D optical lattices](<https://doi.org/10.1038/ncomms1353>)
-- [Realization of 1D Anyons with Arbitrary Statistical Phase](<https://arxiv.org/abs/2306.01737>)
+- [Statistically induced phase transitions and anyons in 1D optical lattices](../keilmannstatisticallyinducedphase2011/)
+- [Realization of 1D Anyons with Arbitrary Statistical Phase](../kwanrealization1danyons2023/)

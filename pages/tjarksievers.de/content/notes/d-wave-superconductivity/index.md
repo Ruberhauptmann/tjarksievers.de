@@ -1,7 +1,7 @@
 +++
 title = "d-wave superconductivity"
 url = "/notes/d-wave-superconductivity/"
-categories = ["Textbooks"]
+categories = ["Science Topics"]
 date = 2026-12-26
 lastmod = 2026-12-26
 +++
@@ -42,7 +42,7 @@ lastmod = 2026-12-26
 *Related topics in the vault: what this note explains, and what it needs.*
 
 - Did a presentation in Prof. Wehlings group seminar
-- Notes from Introduction to Many-Body Physics chapter
+- Notes from [Introduction to Many-Body Physics](../colemanintroductionmanybodyphysics2015/) chapter
 
 ---
 
@@ -52,4 +52,4 @@ lastmod = 2026-12-26
 ---
 
 ## References
-- Introduction to Many-Body Physics
+- [Introduction to Many-Body Physics](../colemanintroductionmanybodyphysics2015/)

@@ -1,0 +1,15 @@
+{{- /* Site-level override of the theme's notes/single.html: additionally shows
+       the external link (frontmatter `link`, e.g. arXiv/DOI for reference notes)
+       via the theme's project-links partial. */ -}}
+{{ define "main" }}
+<article class="max-w-prose justify-self-center mx-auto mb-16 px-6 sm:px-4 md:px-0 space-y-2 mt-8 botanical-single botanical-note">
+    <header class="botanical-single-meta">
+        {{ partial "postmeta.html" . }}
+        {{ partial "project-links.html" . }}
+    </header>
+
+    <div class="prose botanical-prose">
+        {{ .Content }}
+    </div>
+</article>
+{{ end }}

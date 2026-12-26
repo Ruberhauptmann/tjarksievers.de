@@ -1,7 +1,7 @@
 +++
 title = "FAIR Research and Data Management"
 url = "/notes/fair-research-and-data-management/"
-categories = ["Textbooks"]
+categories = ["Science Topics"]
 date = 2026-12-26
 lastmod = 2026-12-26
 +++
@@ -52,4 +52,4 @@ lastmod = 2026-12-26
 ---
 
 ## References
-- [Barely sufficient practices in scientific computing](<https://doi.org/10.1016/j.patter.2021.100206>)
+- [Barely sufficient practices in scientific computing](../leebarelysufficientpractices2021/)

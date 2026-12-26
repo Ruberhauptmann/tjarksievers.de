@@ -69,11 +69,17 @@ def _read_config(path: Path) -> dict:
         raise PublishError("Curation manifest contains duplicate note entries")
     for note in notes:
         _validate_filename(note, "Note entry")
-    for key in ("obsidian_vault", "obsidian_toc"):
+    for key in ("obsidian_vault", "obsidian_toc", "reference_folder", "reference_category"):
         if key in config and not isinstance(config[key], str):
             raise PublishError(f"{key} in the curation manifest must be a string")
     if "obsidian_toc" in config:
         _validate_vault_relative(config["obsidian_toc"], "Obsidian TOC")
+    if "reference_folder" in config:
+        if not config["reference_folder"].strip():
+            raise PublishError("reference_folder in the curation manifest must be a non-empty string")
+        _validate_filename(config["reference_folder"], "reference_folder")
+    if "reference_category" in config and not config["reference_category"].strip():
+        raise PublishError("reference_category in the curation manifest must be a non-empty string")
     return config
 
 
@@ -226,6 +232,8 @@ def _toml_value(value) -> str:
         return value.isoformat()
     if isinstance(value, (list, tuple)):
         return "[" + ", ".join(_toml_value(item) for item in value) + "]"
+    if isinstance(value, dict):
+        return "{" + ", ".join(f"{key} = {_toml_value(item)}" for key, item in value.items()) + "}"
     if isinstance(value, (int, float)):
         return str(value)
     if value is None:
@@ -466,20 +474,6 @@ def _paper_url(path: Path) -> str | None:
     return None
 
 
-@lru_cache(maxsize=None)
-def _paper_title(path: Path) -> str:
-    metadata, _body = _split_note(path)
-    return _note_title(metadata, path, path.stem)
-
-
-def _is_paper_note(path: Path, vault: Path) -> bool:
-    try:
-        relative = path.resolve().relative_to(vault.resolve())
-    except ValueError:
-        return False
-    return relative.parts[:2] in {("03 Resources", "Paper"), ("03 Resources", "Textbooks")}
-
-
 def _transform_obsidian_body(
     note: Path,
     body: str,
@@ -524,11 +518,6 @@ def _transform_obsidian_body(
             if slug:
                 label = selected_titles.get(resolved, label)
                 return f"[{_plain_text(label)}](../{slug}/)"
-            if _is_paper_note(linked_note, vault):
-                label = _paper_title(linked_note)
-                paper_url = _paper_url(linked_note)
-                if paper_url:
-                    return f"[{_plain_text(label)}](<{paper_url}>)"
             return _plain_text(label)
 
         attachment = _resolve_file(target, note, vault, file_index)
@@ -566,29 +555,67 @@ def _plan_obsidian_notes(
     vault: Path,
     toc: Path,
     reserved_destinations: set[str],
+    reference_folder: str = "Paper",
+    reference_category: str = "References",
 ) -> list[PlannedNote]:
     if not toc.is_file():
         raise PublishError(f"Obsidian TOC not found: {toc}")
     note_index, file_index = _vault_indexes(vault)
     entries = _read_toc(toc)
+    resources_root = toc.resolve().parent
+
+    def note_folder(note: Path) -> str | None:
+        """Folder of a note inside the resources root (the TOC's directory), if any."""
+        try:
+            relative = note.resolve().relative_to(resources_root)
+        except ValueError:
+            return None
+        if len(relative.parts) < 2:
+            return None
+        return relative.parts[0]
+
+    # A note's category comes from its own folder under the resources root, not
+    # from the note that links to it. TOC headings provide the display name for
+    # folders that contain TOC-listed notes (e.g. "Software and Programming"
+    # -> "Software and Tooling"); other folders use their own name.
+    folder_category: dict[str, str] = {}
+    for entry in entries:
+        source = _resolve_note(entry["target"], vault, note_index)
+        if source is None:
+            raise PublishError(f"TOC link not found in vault: {entry['target']}")
+        folder = note_folder(source)
+        if folder is not None and folder != reference_folder:
+            folder_category.setdefault(folder, entry["category"])
+
+    def categorize(note: Path, fallback_category: str) -> tuple[str, bool]:
+        """Return (category, hidden); the fallback applies outside the resources root."""
+        folder = note_folder(note)
+        if folder is None:
+            return fallback_category, False
+        if folder == reference_folder:
+            return reference_category, True
+        return folder_category.get(folder, folder), False
+
     # Notes are pulled in transitively: every note linked from a selected note
     # is selected as well, so internal links resolve on the public site.
-    # Paper/textbook reference notes stay external (arXiv/DOI) links.
-    selected: list[tuple[Path, str, str, str]] = []
+    # Atomic reference notes (reference_folder) are published like any other
+    # note, but hidden from list pages and grouped under reference_category.
+    selected: list[tuple[Path, str, str, bool, str]] = []
     seen: set[Path] = set()
     destinations = set(reserved_destinations)
     queue: deque[tuple[Path, str]] = deque()
 
-    def add(source: Path, category: str, fallback: str) -> None:
+    def add(source: Path, fallback_category: str, title_fallback: str) -> None:
         resolved = source.resolve()
         if resolved in seen:
             return
         slug = _slugify(source.stem)
         if slug in destinations:
             raise PublishError(f"Duplicate public note destination: {slug}")
+        category, hidden = categorize(source, fallback_category)
         seen.add(resolved)
         destinations.add(slug)
-        selected.append((source, slug, category, fallback))
+        selected.append((source, slug, category, hidden, title_fallback))
         queue.append((source, category))
 
     for entry in entries:
@@ -601,17 +628,15 @@ def _plan_obsidian_notes(
         source, category = queue.popleft()
         _metadata, body = _split_note(source)
         for linked in _linked_vault_notes(body, vault, note_index):
-            if _is_paper_note(linked, vault):
-                continue
             add(linked, category, linked.stem)
 
-    selected_slugs = {source.resolve(): slug for source, slug, _category, _fallback in selected}
+    selected_slugs = {source.resolve(): slug for source, slug, _category, _hidden, _fallback in selected}
     selected_titles = {}
-    for source, _slug, _category, fallback in selected:
+    for source, _slug, _category, _hidden, title_fallback in selected:
         metadata, _body = _split_note(source)
-        selected_titles[source.resolve()] = _note_title(metadata, source, fallback)
+        selected_titles[source.resolve()] = _note_title(metadata, source, title_fallback)
     plan = []
-    for source, slug, category, _fallback in selected:
+    for source, slug, category, hidden, _fallback in selected:
         metadata, body = _split_note(source)
         body, files, first_pdf = _transform_obsidian_body(
             source, body, metadata, vault, note_index, file_index, selected_slugs, selected_titles
@@ -622,6 +647,13 @@ def _plan_obsidian_notes(
             "url": f"/notes/{slug}/",
             "categories": [category],
         }
+        if hidden:
+            # Hidden from the notes overview and taxonomy lists, but still
+            # rendered so internal links to the reference page resolve.
+            fields["_build"] = {"list": "never", "render": "always"}
+            reference_url = _paper_url(source)
+            if reference_url:
+                fields["link"] = reference_url
         tags = _metadata_list(_metadata_value(metadata, "tags"))
         if not tags:
             tags = _metadata_list(_metadata_value(metadata, "topics"))
@@ -661,7 +693,9 @@ def publish(
         else:
             toc = vault / toc_setting
         _check_separate_directories(vault, output)
-        plan.extend(_plan_obsidian_notes(vault, toc, destinations))
+        reference_folder = (config.get("reference_folder") or "Paper").strip()
+        reference_category = (config.get("reference_category") or "References").strip()
+        plan.extend(_plan_obsidian_notes(vault, toc, destinations, reference_folder, reference_category))
 
     _clear_generated_output(output)
     for item in plan:

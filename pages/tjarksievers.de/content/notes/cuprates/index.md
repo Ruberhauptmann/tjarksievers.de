@@ -50,5 +50,5 @@ lastmod = 2026-12-26
 ---
 
 ## References
-- [High Tc Superconductivity of La-Ba-Cu Oxides](<https://doi.org/10.1143/JJAP.26.L1>)
-- [Possible high Tc superconductivity in the Ba−La−Cu−O system](<https://doi.org/10.1007/BF01303701>)
+- [High Tc Superconductivity of La-Ba-Cu Oxides](../uchidahightcsuperconductivity1987/)
+- [Possible high Tc superconductivity in the Ba−La−Cu−O system](../bednorzpossiblehightc1986/)

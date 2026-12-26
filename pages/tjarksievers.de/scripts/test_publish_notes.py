@@ -156,13 +156,18 @@ class PublishNotesTest(unittest.TestCase):
         )
         self.set_obsidian(vault)
 
-        self.assertEqual(publish(self.manifest, self.source, self.output), 1)
+        self.assertEqual(publish(self.manifest, self.source, self.output), 2)
 
         dated = (self.output / "dated" / "index.md").read_text(encoding="utf-8")
         self.assertIn("date = 2024-01-02", dated)
         self.assertIn("lastmod = 2024-01-02", dated)
-        self.assertIn("[Paper](<https://arxiv.org/abs/2306.05149>)", dated)
-        self.assertFalse((self.output / "paper2024").exists())
+        self.assertIn("[Paper](../paper2024/)", dated)
+
+        paper = (self.output / "paper2024" / "index.md").read_text(encoding="utf-8")
+        self.assertIn('title = "Paper"', paper)
+        self.assertIn('categories = ["References"]', paper)
+        self.assertIn('_build = {list = "never", render = "always"}', paper)
+        self.assertIn('link = "https://arxiv.org/abs/2306.05149"', paper)
 
     def test_pulls_transitively_linked_notes(self):
         vault = self.root / "vault"
@@ -197,6 +202,48 @@ class PublishNotesTest(unittest.TestCase):
             self.assertIn('categories = ["Physics"]', note)
         self.assertFalse((self.output / "fenced").exists())
         self.assertFalse((self.output / "unlinked").exists())
+
+    def test_linked_notes_use_own_folder_category_and_hide_references(self):
+        vault = self.root / "vault"
+        resources = vault / "03 Resources"
+        science = resources / "Science Topics"
+        software = resources / "Software and Programming"
+        papers = resources / "Paper"
+        for folder in (science, software, papers):
+            folder.mkdir(parents=True)
+        (resources / "Overview over my notes.md").write_text(
+            "# Overview\n## Physics\n- [[A]]\n## Software and Tooling\n- [[Fortran]]\n",
+            encoding="utf-8",
+        )
+        (resources / "A.md").write_text("Links to [[B]] and [[paper2024]].\n", encoding="utf-8")
+        (science / "B.md").write_text("Leaf B\n", encoding="utf-8")
+        (software / "Fortran.md").write_text("Links to [[Tool]].\n", encoding="utf-8")
+        (software / "Tool.md").write_text("Leaf tool\n", encoding="utf-8")
+        (papers / "paper2024.md").write_text(
+            "---\nTitle: \"Paper\"\nDOI: \"10.1234/test\"\n---\n",
+            encoding="utf-8",
+        )
+        self.set_obsidian(vault)
+
+        self.assertEqual(publish(self.manifest, self.source, self.output), 5)
+
+        a = (self.output / "a" / "index.md").read_text(encoding="utf-8")
+        self.assertIn('categories = ["Physics"]', a)
+        self.assertIn("[B](../b/)", a)
+        self.assertIn("[Paper](../paper2024/)", a)
+        # B sits in its own folder, so it does not inherit A's category.
+        b = (self.output / "b" / "index.md").read_text(encoding="utf-8")
+        self.assertIn('categories = ["Science Topics"]', b)
+        # Folder display names come from the TOC headings.
+        fortran = (self.output / "fortran" / "index.md").read_text(encoding="utf-8")
+        self.assertIn('categories = ["Software and Tooling"]', fortran)
+        tool = (self.output / "tool" / "index.md").read_text(encoding="utf-8")
+        self.assertIn('categories = ["Software and Tooling"]', tool)
+        # Reference notes share one category and are hidden from list pages.
+        paper = (self.output / "paper2024" / "index.md").read_text(encoding="utf-8")
+        self.assertIn('categories = ["References"]', paper)
+        self.assertIn('_build = {list = "never", render = "always"}', paper)
+        self.assertIn('link = "https://doi.org/10.1234/test"', paper)
 
     def test_missing_toc_target_fails_before_clearing_output(self):
         vault = self.root / "vault"
