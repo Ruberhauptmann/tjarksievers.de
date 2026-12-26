@@ -2,7 +2,7 @@
 title = "FAIRly big: A framework for computationally reproducible processing of large-scale data"
 url = "/notes/wagnerfairlybigframework2022/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 link = "https://doi.org/10.1101/2021.10.12.464122"
 date = 2026-12-20
 lastmod = 2026-12-20

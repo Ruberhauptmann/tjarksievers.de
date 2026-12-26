@@ -2,7 +2,7 @@
 title = "Doping fingerprints of spin and lattice fluctuations in moir'e superlattice systems"
 url = "/notes/wittdopingfingerprintsspin2022/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 link = "https://doi.org/10.1103/PhysRevB.105.L241109"
 date = 2026-12-20
 lastmod = 2026-12-20

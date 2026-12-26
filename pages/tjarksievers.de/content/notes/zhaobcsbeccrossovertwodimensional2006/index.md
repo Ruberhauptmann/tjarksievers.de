@@ -2,7 +2,7 @@
 title = "BCS-BEC Crossover on the Two-Dimensional Honeycomb Lattice"
 url = "/notes/zhaobcsbeccrossovertwodimensional2006/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 link = "https://doi.org/10.1103/PhysRevLett.97.230404"
 date = 2026-12-20
 lastmod = 2026-12-20

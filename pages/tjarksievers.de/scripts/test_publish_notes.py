@@ -166,7 +166,7 @@ class PublishNotesTest(unittest.TestCase):
         paper = (self.output / "paper2024" / "index.md").read_text(encoding="utf-8")
         self.assertIn('title = "Paper"', paper)
         self.assertIn('categories = ["References"]', paper)
-        self.assertIn('_build = {list = "never", render = "always"}', paper)
+        self.assertIn('build = {list = "never", render = "always"}', paper)
         self.assertIn('link = "https://arxiv.org/abs/2306.05149"', paper)
 
     def test_pulls_transitively_linked_notes(self):
@@ -242,7 +242,7 @@ class PublishNotesTest(unittest.TestCase):
         # Reference notes share one category and are hidden from list pages.
         paper = (self.output / "paper2024" / "index.md").read_text(encoding="utf-8")
         self.assertIn('categories = ["References"]', paper)
-        self.assertIn('_build = {list = "never", render = "always"}', paper)
+        self.assertIn('build = {list = "never", render = "always"}', paper)
         self.assertIn('link = "https://doi.org/10.1234/test"', paper)
 
     def test_missing_toc_target_fails_before_clearing_output(self):

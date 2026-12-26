@@ -2,12 +2,10 @@
 title = "Superfluid stiffness, superfluid weight"
 url = "/notes/superfluid-stiffness-superfluid-weight/"
 categories = ["Science Topics"]
-tags = ["flashcards"]
 date = 2026-12-26
 lastmod = 2026-12-26
 +++
 
-**Status legend:** `stub` (links only) → `collecting` (papers gathered) → `learning` (summary exists, gaps known) → `solid` (could teach it)
 
 **In one sentence:** The superfluid weight (a.k.a. superfluid stiffness or phase stiffness) is the energy cost of twisting the phase of the superconducting order parameter, microscopically the zero-momentum transverse current-current response function, and it is the quantity that actually decides the transition temperature (via BKT in 2D) and the London penetration depth, which is why flat-band superconductivity hinges on its geometric, quantum-metric contribution.
 
@@ -21,11 +19,12 @@ lastmod = 2026-12-26
 - [ ] What carries $D_s$ in a perfectly flat band, and what is the Chern-number bound? (→ [Superfluidity in topologically nontrivial flat bands](../peottasuperfluiditytopologicallynontrivial2015/))
 - [ ] How does the DMFT route compute $D_s$ beyond mean field? (→ [Bypassing the lattice BCS-BEC crossover in strongly correlated superconductors: resilient coherence from multiorbital physics](../wittbypassinglatticebcsbec2024/))
 
-### Remaining to do / to understand
+### Open questions
 - What exactly is superfluid weight/stiffness/phase stiffness? *(umbrella question; the summary below is the first pass, the delimitation of conventions across the wu/iskin/liang papers is still open)*
 - Work the Kubo current-current derivation: prerequisite tracked in [Many-Body Quantum Theory in Condensed Matter Physics: An Introduction](../bruusmanybodyquantumtheory2004/)
 - Paramagnetic vs. diamagnetic terms: in single-band systems the paramagnetic term vanishes at $T=0$, in multiband it remains finite ([Band geometry, Berry curvature, and superfluid weight](../liangbandgeometryberry2017/)) — why?
 - The Witt framework's details live in the notes for my master thesis manuscript (see [Bypassing the lattice BCS-BEC crossover in strongly correlated superconductors: resilient coherence from multiorbital physics](../wittbypassinglatticebcsbec2024/))
+
 
 ---
 
@@ -53,6 +52,7 @@ Flat-band consequence ([Superfluidity in topologically nontrivial flat bands](..
 ### Beyond mean field (the DMFT route)
 [Bypassing the lattice BCS-BEC crossover in strongly correlated superconductors: resilient coherence from multiorbital physics](../wittbypassinglatticebcsbec2024/): Nambu-Gor'kov Green functions under a finite-momentum pairing constraint; $\lambda_L$ and the coherence length $\xi_0$ extracted from the tolerance of pairing to order-parameter variations. This is also where [Superconductivity with finite-momentum pairing](../superconductivity-with-finite-momentum-pairing/) enters.
 
+
 ---
 
 ## Definitions and notation
@@ -68,6 +68,7 @@ Flat-band consequence ([Superfluidity in topologically nontrivial flat bands](..
 | BKT jump | 2D transition | $D_s(T_c) = 2 k_B T_c / \pi$ |
 | Peierls substitution | coupling to $\mathbf{A}$ | $t_{ij} \to t_{ij} e^{-i\mathbf{A}\cdot(\mathbf{r}_j-\mathbf{r}_i)}$ |
 
+
 ---
 
 ## Derivations
@@ -80,6 +81,7 @@ Flat-band consequence ([Superfluidity in topologically nontrivial flat bands](..
 - [Bypassing the lattice BCS-BEC crossover in strongly correlated superconductors: resilient coherence from multiorbital physics](../wittbypassinglatticebcsbec2024/): the finite-momentum-pairing framework, $\lambda_L$ and $\xi_0$
 - [Superfluid density and collective modes of fermion superfluid in dice lattice](../wusuperfluiddensitycollective2021/): superfluid density formulas for the dice lattice
 - [Superfluid stiffness for the attractive Hubbard model on a honeycomb optical lattice](../iskinsuperfluidstiffnessattractive2019/): honeycomb with NNN hopping, conventional + geometric phase diagrams
+
 
 ---
 
@@ -94,30 +96,11 @@ Flat-band consequence ([Superfluidity in topologically nontrivial flat bands](..
 - [Superconductivity with finite-momentum pairing](../superconductivity-with-finite-momentum-pairing/): the pairing constraint used to extract $D_s$ in the Witt framework
 - [d-wave superconductivity](../d-wave-superconductivity/) / [Cuprates](../cuprates/): penetration-depth and BKT phenomenology of the cuprates
 
+
 ---
 
 ## Flashcards
-*Picked up by the Spaced Repetition plugin: this note is tagged `flashcards`, cards are `Question::Answer`. Review with the command "Review flashcards in this note".*
-
-What does the superfluid weight (stiffness) physically measure?::The energy cost of spatially varying the superconducting phase: $F(\mathbf{q}) = F(0) + \frac{1}{2} D_s q^2$ for a phase gradient $\mathbf{q}$. It is the phase rigidity of the condensate.
-
-How are the names superfluid weight, superfluid stiffness, phase stiffness and superfluid density related?::The same object up to conventions; in the continuum $D_s = \hbar^2 n_s / m$, i.e. the stiffness is the superfluid density in units of $\hbar^2/m$.
-
-How is $D_s$ defined microscopically?::As the proper zero-momentum, zero-frequency limit of the transverse current-current response function, $D_s^{\mu\nu} = K^{\mu\nu}(\mathbf{q} \to 0, \omega = 0)$: the static Meissner response.
-
-How does the vector potential enter the lattice Hamiltonian for computing $D_s$?::Through the Peierls substitution, $t_{ij} \to t_{ij} e^{-i\mathbf{A}\cdot(\mathbf{r}_j-\mathbf{r}_i)}$.
-
-What experimentally measured quantity is directly tied to $D_s$?::The London penetration depth $\lambda_L$: $D_s$ is the mass term the vector potential gains through the Anderson-Higgs mechanism, $\lambda_L^{-2} \propto D_s$.
-
-Why does $D_s$, not the gap $\Delta$, set the transition temperature in 2D?::The BKT universal jump $D_s(T_c) = 2 k_B T_c/\pi$: phase fluctuations destroy superconductivity above it even when the mean-field gap is nonzero.
-
-How is the superfluid weight split in multiband systems?::$D_s = D_s^{\text{conv}} + D_s^{\text{geom}}$: the conventional part from diagonal (intraband) current-operator elements, controlled by the single-particle spectrum; the geometric part from off-diagonal (interband) elements, related to the quantum metric.
-
-What carries $D_s$ in a perfectly flat band?::The quantum metric: $D_s$ is proportional to the BZ-integrated quantum metric, with the lower bound $D_s \geq |C|$ from the Chern number. In flat bands $D_s$ is linear in the pairing strength, unlike in ordinary superconductors.
-
-How does the DMFT route compute $D_s$ beyond mean field?::With Nambu-Gor'kov Green functions under a finite-momentum pairing constraint, extracting $\lambda_L$ and $\xi_0$ from the tolerance of the pairing to order-parameter variations (Witt 2024).
-
-What are the two length scales of a superconducting condensate?::The London penetration depth $\lambda_L$ (phase / gauge-field scale) and the coherence length $\xi_0$ (amplitude / Higgs-mode scale).
+*Spaced repetition: add `flashcards` to the note's tags in frontmatter to activate the plugin, then write cards as `Question::Answer` (or multi-line with `?` on its own line).*
 
 ---
 

@@ -2,7 +2,7 @@
 title = "Barely sufficient practices in scientific computing"
 url = "/notes/leebarelysufficientpractices2021/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 link = "https://doi.org/10.1016/j.patter.2021.100206"
 date = 2026-12-20
 lastmod = 2026-12-20

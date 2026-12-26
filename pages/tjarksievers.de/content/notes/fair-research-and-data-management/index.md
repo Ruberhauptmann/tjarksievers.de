@@ -6,7 +6,6 @@ date = 2026-12-26
 lastmod = 2026-12-26
 +++
 
-**Status legend:** `stub` (links only) → `collecting` (papers gathered) → `learning` (summary exists, gaps known) → `solid` (could teach it)
 
 **In one sentence:**
 
@@ -14,8 +13,9 @@ lastmod = 2026-12-26
 *Try to answer before reading further; the answer location is in parentheses.*
 - [ ]
 
-### Remaining to do / to understand
+### Open questions
 -
+
 
 ---
 
@@ -24,6 +24,7 @@ lastmod = 2026-12-26
 
 ###
 
+
 ---
 
 ## Definitions and notation
@@ -31,10 +32,12 @@ lastmod = 2026-12-26
 | ------ | ------- | ------- |
 |  |  |  |
 
+
 ---
 
 ## Derivations
 ###
+
 
 ---
 
@@ -44,10 +47,12 @@ lastmod = 2026-12-26
 - [Datalad](../datalad/)
 - [Room Temperature Superconductors Scandals](../room-temperature-superconductors-scandals/) and [Majorana Scandals](../majorana-scandals/) sparked the conversation about scientific conduct, data availability and reproducibility that this umbrella covers
 
+
 ---
 
 ## Flashcards
 *Spaced repetition: add `flashcards` to the note's tags in frontmatter to activate the plugin, then write cards as `Question::Answer` (or multi-line with `?` on its own line).*
+
 
 ---
 

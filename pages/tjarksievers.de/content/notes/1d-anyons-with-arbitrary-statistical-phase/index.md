@@ -7,7 +7,6 @@ lastmod = 2026-12-26
 download = "Presentation 1D Anyons with Arbitrary Statistical Phase.pdf"
 +++
 
-**Status legend:** `stub` (links only) → `collecting` (papers gathered) → `learning` (summary exists, gaps known) → `solid` (could teach it)
 
 **In one sentence:**
 
@@ -15,8 +14,9 @@ download = "Presentation 1D Anyons with Arbitrary Statistical Phase.pdf"
 *Try to answer before reading further; the answer location is in parentheses.*
 - [ ]
 
-### Remaining to do / to understand
+### Open questions
 - (draw into phase diagram: parameters proposed by the paper and how tuning the statistical angle gives a phase transition)
+
 
 ---
 
@@ -55,6 +55,7 @@ Start from (optical) lattice, apply magnetic field (skew the lattice), then peri
 -> results in effective lattice with the desired hopping terms and statistical phase
 (see Keilman 2011, Cardirell 2016)
 
+
 ---
 
 ## Definitions and notation
@@ -63,6 +64,7 @@ Start from (optical) lattice, apply magnetic field (skew the lattice), then peri
 | $a_j$ | anyonic operator | obeys the anyonic commutation relations above |
 | $b_j$ | bosonic operator | related via the fractional Jordan-Wigner mapping |
 | $n_i$ | number operator | $n_i = a_i^{\dagger} a_i = b_i^{\dagger} b_i$ |
+
 
 ---
 
@@ -83,6 +85,7 @@ By inserting the Anyon-Boson mapping, we can rewrite the Anyon-Hubbard model in 
 $$H^b = -J \sum_j^L (b_j^{\dagger} b_{j+1} e^{i \theta n_j} + h.c.) + \frac{U}{2} \sum_j^L n_j (n_j - 1)$$
 This describes a bosons with an occupation dependent hopping for hopping from right to left ($j+1 \to j$).
 
+
 ---
 
 ## Connections
@@ -90,10 +93,12 @@ This describes a bosons with an occupation dependent hopping for hopping from ri
 
 - Did a presentation about this topic in Prof. Thorwarts group seminar: [Presentation 1D Anyons with Arbitrary Statistical Phase](<Presentation%201D%20Anyons%20with%20Arbitrary%20Statistical%20Phase.pdf>)
 
+
 ---
 
 ## Flashcards
 *Spaced repetition: add `flashcards` to the note's tags in frontmatter to activate the plugin, then write cards as `Question::Answer` (or multi-line with `?` on its own line).*
+
 
 ---
 

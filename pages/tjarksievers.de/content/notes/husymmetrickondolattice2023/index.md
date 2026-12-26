@@ -2,7 +2,7 @@
 title = "Symmetric Kondo Lattice States in Doped Strained Twisted Bilayer Graphene"
 url = "/notes/husymmetrickondolattice2023/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 link = "https://doi.org/10.1103/PhysRevLett.131.166501"
 date = 2026-12-20
 lastmod = 2026-12-20

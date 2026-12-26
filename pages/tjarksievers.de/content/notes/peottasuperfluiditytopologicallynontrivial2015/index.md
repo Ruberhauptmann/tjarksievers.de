@@ -2,7 +2,7 @@
 title = "Superfluidity in topologically nontrivial flat bands"
 url = "/notes/peottasuperfluiditytopologicallynontrivial2015/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 link = "https://doi.org/10.1038/ncomms9944"
 date = 2026-12-20
 lastmod = 2026-12-20

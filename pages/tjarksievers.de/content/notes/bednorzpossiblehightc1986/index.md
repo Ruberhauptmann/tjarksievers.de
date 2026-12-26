@@ -2,7 +2,7 @@
 title = "Possible high Tc superconductivity in the Ba−La−Cu−O system"
 url = "/notes/bednorzpossiblehightc1986/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 link = "https://doi.org/10.1007/BF01303701"
 date = 2026-12-20
 lastmod = 2026-12-20

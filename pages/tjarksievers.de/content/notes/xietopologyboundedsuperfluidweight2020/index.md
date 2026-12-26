@@ -2,7 +2,7 @@
 title = "Topology-Bounded Superfluid Weight in Twisted Bilayer Graphene"
 url = "/notes/xietopologyboundedsuperfluidweight2020/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 link = "https://doi.org/10.1103/PhysRevLett.124.167002"
 tags = ["quantum metric"]
 date = 2026-12-20

@@ -6,7 +6,6 @@ date = 2026-12-26
 lastmod = 2026-12-26
 +++
 
-**Status legend:** `stub` (links only) → `collecting` (papers gathered) → `learning` (summary exists, gaps known) → `solid` (could teach it)
 
 **In one sentence:**
 
@@ -14,8 +13,9 @@ lastmod = 2026-12-26
 *Try to answer before reading further; the answer location is in parentheses.*
 - [ ]
 
-### Remaining to do / to understand
+### Open questions
 -
+
 
 ---
 
@@ -24,6 +24,7 @@ lastmod = 2026-12-26
 
 ###
 
+
 ---
 
 ## Definitions and notation
@@ -31,10 +32,12 @@ lastmod = 2026-12-26
 | ------ | ------- | ------- |
 |  |  |  |
 
+
 ---
 
 ## Derivations
 ###
+
 
 ---
 
@@ -44,10 +47,12 @@ lastmod = 2026-12-26
 - Did a presentation in Prof. Wehlings group seminar
 - Notes from [Introduction to Many-Body Physics](../colemanintroductionmanybodyphysics2015/) chapter
 
+
 ---
 
 ## Flashcards
 *Spaced repetition: add `flashcards` to the note's tags in frontmatter to activate the plugin, then write cards as `Question::Answer` (or multi-line with `?` on its own line).*
+
 
 ---
 

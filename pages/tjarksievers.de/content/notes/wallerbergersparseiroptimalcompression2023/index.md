@@ -2,7 +2,7 @@
 title = "sparse-ir: Optimal compression and sparse sampling of many-body propagators"
 url = "/notes/wallerbergersparseiroptimalcompression2023/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 link = "https://doi.org/10.1016/j.softx.2022.101266"
 tags = ["computational methods"]
 date = 2026-12-20

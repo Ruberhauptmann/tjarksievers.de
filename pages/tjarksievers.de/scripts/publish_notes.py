@@ -650,7 +650,7 @@ def _plan_obsidian_notes(
         if hidden:
             # Hidden from the notes overview and taxonomy lists, but still
             # rendered so internal links to the reference page resolve.
-            fields["_build"] = {"list": "never", "render": "always"}
+            fields["build"] = {"list": "never", "render": "always"}
             reference_url = _paper_url(source)
             if reference_url:
                 fields["link"] = reference_url

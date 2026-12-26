@@ -2,7 +2,7 @@
 title = "Nontrivial quantum geometry of degenerate flat bands"
 url = "/notes/meranontrivialquantumgeometry2022/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 link = "https://doi.org/10.1103/PhysRevB.106.165133"
 date = 2026-12-20
 lastmod = 2026-12-20

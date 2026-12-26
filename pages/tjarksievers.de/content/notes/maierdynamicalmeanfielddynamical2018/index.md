@@ -2,7 +2,7 @@
 title = "Dynamical Mean-Field and Dynamical Cluster Approximation Based Theory of Superconductivity"
 url = "/notes/maierdynamicalmeanfielddynamical2018/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 date = 2026-12-20
 lastmod = 2026-12-20
 +++

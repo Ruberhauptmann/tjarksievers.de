@@ -2,7 +2,7 @@
 title = "Cluster Extensions of Dynamical Mean-Field Theory"
 url = "/notes/potthoffclusterextensionsdynamical2018/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 date = 2026-12-20
 lastmod = 2026-12-20
 +++

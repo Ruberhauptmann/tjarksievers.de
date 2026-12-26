@@ -2,7 +2,7 @@
 title = "Riemannian structure on manifolds of quantum states"
 url = "/notes/provostriemannianstructuremanifolds1980/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 link = "https://doi.org/10.1007/BF02193559"
 tags = ["mathematical physics"]
 date = 2026-12-20

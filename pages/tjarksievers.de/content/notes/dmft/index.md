@@ -7,7 +7,6 @@ lastmod = 2026-12-26
 download = "240604_Bremer_Zwischenvortrag.pdf"
 +++
 
-**Status legend:** `stub` (links only) → `collecting` (papers gathered) → `learning` (summary exists, gaps known) → `solid` (could teach it)
 
 **In one sentence:**
 
@@ -15,8 +14,9 @@ download = "240604_Bremer_Zwischenvortrag.pdf"
 *Try to answer before reading further; the answer location is in parentheses.*
 - [ ]
 
-### Remaining to do / to understand
+### Open questions
 - Where is SparseIR used in practice? Relationship to TRIQS? (Niklas talk, see References)
+
 
 ---
 
@@ -29,6 +29,7 @@ There are cases where the approximations might not be valid:
 Computational implementation:
 [sparse-ir: Optimal compression and sparse sampling of many-body propagators](../wallerbergersparseiroptimalcompression2023/)
 
+
 ---
 
 ## Definitions and notation
@@ -36,10 +37,12 @@ Computational implementation:
 | ------ | ------- | ------- |
 |  |  |  |
 
+
 ---
 
 ## Derivations
 ###
+
 
 ---
 
@@ -49,10 +52,12 @@ Computational implementation:
 - [Greens Functions](../greens-functions/): the impurity Green's function is the central object, and the self-consistency condition $G_{\text{imp}} = G_{\text{local}}$ is a Dyson-type relation
 - [Superfluid stiffness, superfluid weight](../superfluid-stiffness-superfluid-weight/): Niklas gets the stiffness from DMFT via a finite-momentum pairing constraint
 
+
 ---
 
 ## Flashcards
 *Spaced repetition: add `flashcards` to the note's tags in frontmatter to activate the plugin, then write cards as `Question::Answer` (or multi-line with `?` on its own line).*
+
 
 ---
 

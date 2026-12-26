@@ -2,7 +2,7 @@
 title = "Adequacy of the dynamical mean field theory for low density and Dirac materials"
 url = "/notes/muadequacydynamicalmean2024/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 link = "https://doi.org/10.1103/PhysRevB.109.115154"
 date = 2026-12-20
 lastmod = 2026-12-20

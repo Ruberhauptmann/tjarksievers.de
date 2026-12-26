@@ -2,7 +2,7 @@
 title = "Flat-band ratio and quantum metric in the superconductivity of modified Lieb lattices"
 url = "/notes/penttilaflatbandratioquantum2024/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 link = "https://arxiv.org/abs/2404.12993"
 date = 2026-12-20
 lastmod = 2026-12-20

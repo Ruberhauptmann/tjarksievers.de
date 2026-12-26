@@ -2,7 +2,7 @@
 title = "Efficient DMFT-simulation of the Holstein-Hubbard Model"
 url = "/notes/wernerefficientdmftsimulationholsteinhubbard2007/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 link = "https://arxiv.org/abs/cond-mat/0701730"
 date = 2026-12-20
 lastmod = 2026-12-20

@@ -2,7 +2,7 @@
 title = "Graphene bilayers with a twist"
 url = "/notes/andreigraphenebilayerstwist2020/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 link = "https://doi.org/10.1038/s41563-020-00840-0"
 date = 2026-12-20
 lastmod = 2026-12-20

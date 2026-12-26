@@ -2,7 +2,7 @@
 title = "Quantum Geometric Tensor (Fubini-Study Metric) in Simple Quantum System: A pedagogical Introduction"
 url = "/notes/chengquantumgeometrictensor2013/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 link = "https://arxiv.org/abs/1012.1337"
 date = 2026-12-20
 lastmod = 2026-12-20

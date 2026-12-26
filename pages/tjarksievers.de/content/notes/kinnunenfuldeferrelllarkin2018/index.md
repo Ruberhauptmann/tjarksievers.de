@@ -2,7 +2,7 @@
 title = "The Fulde–Ferrell–Larkin–Ovchinnikov state for ultracold fermions in lattice and harmonic potentials: a review"
 url = "/notes/kinnunenfuldeferrelllarkin2018/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 link = "https://doi.org/10.1088/1361-6633/aaa4ad"
 date = 2026-12-20
 lastmod = 2026-12-20

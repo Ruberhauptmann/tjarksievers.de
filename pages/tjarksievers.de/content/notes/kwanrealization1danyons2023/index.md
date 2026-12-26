@@ -2,7 +2,7 @@
 title = "Realization of 1D Anyons with Arbitrary Statistical Phase"
 url = "/notes/kwanrealization1danyons2023/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 link = "https://arxiv.org/abs/2306.01737"
 date = 2026-12-20
 lastmod = 2026-12-20

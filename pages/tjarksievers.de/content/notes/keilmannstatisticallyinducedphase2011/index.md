@@ -2,7 +2,7 @@
 title = "Statistically induced phase transitions and anyons in 1D optical lattices"
 url = "/notes/keilmannstatisticallyinducedphase2011/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 link = "https://doi.org/10.1038/ncomms1353"
 tags = ["anyons"]
 date = 2026-12-20

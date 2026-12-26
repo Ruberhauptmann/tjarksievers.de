@@ -6,7 +6,6 @@ date = 2026-12-26
 lastmod = 2026-12-26
 +++
 
-**Status legend:** `stub` (links only) → `collecting` (papers gathered) → `learning` (summary exists, gaps known) → `solid` (could teach it)
 
 **In one sentence:**
 
@@ -14,8 +13,9 @@ lastmod = 2026-12-26
 *Try to answer before reading further; the answer location is in parentheses.*
 - [ ]
 
-### Remaining to do / to understand
+### Open questions
 -
+
 
 ---
 
@@ -23,6 +23,7 @@ lastmod = 2026-12-26
 *Plain language first, formulas only where they carry the idea.*
 
 See [Modern Fortran explained: incorporating Fortran 2018](../metcalfmodernfortranexplained2018/) for the introduction on Fortran: the book is being worked through chapter by chapter, and its note carries all the chapter notes and exercises.
+
 
 ---
 
@@ -33,10 +34,12 @@ See [Modern Fortran explained: incorporating Fortran 2018](../metcalfmodernfortr
 | ------ | ------- | ------- |
 |  |  |  |
 
+
 ---
 
 ## Derivations
 ###
+
 
 ---
 
@@ -46,10 +49,12 @@ See [Modern Fortran explained: incorporating Fortran 2018](../metcalfmodernfortr
 - [Modern Fortran explained: incorporating Fortran 2018](../metcalfmodernfortranexplained2018/): companion textbook, see its "Chapters still to read" for progress
 - [Useful SLURM commands](../useful-slurm-commands/): Fortran codes run on HPC clusters
 
+
 ---
 
 ## Flashcards
 *Spaced repetition: add `flashcards` to the note's tags in frontmatter to activate the plugin, then write cards as `Question::Answer` (or multi-line with `?` on its own line).*
+
 
 ---
 

@@ -6,7 +6,6 @@ date = 2026-12-26
 lastmod = 2026-12-26
 +++
 
-**Status legend:** `stub` (links only) → `collecting` (papers gathered) → `learning` (summary exists, gaps known) → `solid` (could teach it)
 
 **In one sentence:**
 
@@ -14,8 +13,9 @@ lastmod = 2026-12-26
 *Try to answer before reading further; the answer location is in parentheses.*
 - [ ]
 
-### Remaining to do / to understand
+### Open questions
 - Find source for the claim above (BCS same-energy pairing breaks down in high $T_C$ superconductors)
+
 
 ---
 
@@ -26,6 +26,7 @@ In new (especially high $T_C$) superconductors, BCS theory with pairing of elect
 
 Paper from Annnicas group about the connection between finite-momentum and finite-energy pairing: chakrabortyInterplayFiniteenergyFinitemomentum2022
 
+
 ---
 
 ## Definitions and notation
@@ -33,10 +34,12 @@ Paper from Annnicas group about the connection between finite-momentum and finit
 | ------ | ------- | ------- |
 |  |  |  |
 
+
 ---
 
 ## Derivations
 ###
+
 
 ---
 
@@ -44,10 +47,12 @@ Paper from Annnicas group about the connection between finite-momentum and finit
 - [Quantum Metric](../quantum-metric/): quantum metric has something to do with finite-momentum SC states
 - [Superfluid stiffness, superfluid weight](../superfluid-stiffness-superfluid-weight/)
 
+
 ---
 
 ## Flashcards
 *Spaced repetition: add `flashcards` to the note's tags in frontmatter to activate the plugin, then write cards as `Question::Answer` (or multi-line with `?` on its own line).*
+
 
 ---
 

@@ -7,7 +7,6 @@ lastmod = 2026-12-26
 download = "240424_Rai_MATGB.pdf"
 +++
 
-**Status legend:** `stub` (links only) → `collecting` (papers gathered) → `learning` (summary exists, gaps known) → `solid` (could teach it)
 
 **In one sentence:**
 
@@ -15,9 +14,10 @@ download = "240424_Rai_MATGB.pdf"
 *Try to answer before reading further; the answer location is in parentheses.*
 - [ ]
 
-### Remaining to do / to understand
+### Open questions
 - TODO: History of how we thought twisted system became interesting, Information about the system structure and the interesting features
 - What are Kondo states?
+
 
 ---
 
@@ -34,6 +34,7 @@ Gautam held a talk in Tims group seminar:
 
 [240424_Rai_MATGB](<240424_Rai_MATGB.pdf>)
 
+
 ---
 
 ## Definitions and notation
@@ -41,10 +42,12 @@ Gautam held a talk in Tims group seminar:
 | ------ | ------- | ------- |
 |  |  |  |
 
+
 ---
 
 ## Derivations
 ###
+
 
 ---
 
@@ -54,10 +57,12 @@ Gautam held a talk in Tims group seminar:
 - [Quantum Metric](../quantum-metric/): TBG hosts flat bands (shrinking Brillouin zone), so the quantum geometric contributions to superfluidity matter here
 - [Superfluid stiffness, superfluid weight](../superfluid-stiffness-superfluid-weight/)
 
+
 ---
 
 ## Flashcards
 *Spaced repetition: add `flashcards` to the note's tags in frontmatter to activate the plugin, then write cards as `Question::Answer` (or multi-line with `?` on its own line).*
+
 
 ---
 

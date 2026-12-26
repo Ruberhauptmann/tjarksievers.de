@@ -2,7 +2,7 @@
 title = "Magic-Angle Twisted Bilayer Graphene as a Topological Heavy Fermion Problem"
 url = "/notes/songmagicangletwistedbilayer2022/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 link = "https://doi.org/10.1103/PhysRevLett.129.047601"
 date = 2026-12-20
 lastmod = 2026-12-20

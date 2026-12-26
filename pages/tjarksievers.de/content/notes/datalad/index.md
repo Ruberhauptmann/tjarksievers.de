@@ -2,12 +2,10 @@
 title = "Datalad"
 url = "/notes/datalad/"
 categories = ["Software and Tooling"]
-tags = ["flashcards/tools"]
 date = 2026-12-26
 lastmod = 2026-12-26
 +++
 
-**Status legend:** `stub` (links only) → `collecting` (papers gathered) → `learning` (summary exists, gaps known) → `solid` (could teach it)
 
 **In one sentence:**
 
@@ -15,9 +13,10 @@ lastmod = 2026-12-26
 *Try to answer before reading further; the answer location is in parentheses.*
 - [ ]
 
-### Remaining to do / to understand
+### Open questions
 - How does the RIA layout work internally (ria-layout-version, error_logs, orphaned annexes)?
 -
+
 
 ---
 
@@ -27,6 +26,7 @@ From their [Website](https://www.datalad.org/):
 > DataLad is a free and open source distributed data management system that keeps track of your data, creates structure, ensures reproducibility, supports collaboration, and integrates with widely used data infrastructure.
 
 DataLad is the tool side of [FAIR Research and Data Management](../fair-research-and-data-management/).
+
 
 ---
 
@@ -39,6 +39,7 @@ DataLad is the tool side of [FAIR Research and Data Management](../fair-research
 | `datalad push --to ria` | push dataset (git + annex) to the store |
 | `datalad clone ria+file://${DATA}#~NAME` | clone from the store by alias (local) |
 | `datalad clone ria+ssh://host/path#~NAME` | clone from the store by alias (remote machine) |
+
 
 ---
 
@@ -90,6 +91,7 @@ Host login?.physnet.uni-hamburg.de
 	User tsievers
 ```
 
+
 ---
 
 ## Connections
@@ -98,16 +100,11 @@ Host login?.physnet.uni-hamburg.de
 - [FAIR Research and Data Management](../fair-research-and-data-management/): DataLad is the tool implementing FAIR data handling
 - [Useful SLURM commands](../useful-slurm-commands/): the cluster context where the ria-store lives
 
+
 ---
 
 ## Flashcards
-*Spaced repetition: this note is tagged `flashcards/tools`, cards are `Question::Answer`.*
-
-What does `datalad create-sibling-ria` do?::It creates a special-remote sibling in a RIA store for the dataset, addressable later by its alias.
-
-How do you clone a dataset from a RIA store by alias?::`datalad clone ria+file://${DATA}#~alias` locally, or `ria+ssh://host/path#~alias` from another machine.
-
-What does an empty RIA store need besides its directory?::The layout marker and error logs: `mkdir -p ria-store/error_logs` and `echo "1" > ria-store/ria-layout-version`.
+*Spaced repetition: add `flashcards` to the note's tags in frontmatter to activate the plugin, then write cards as `Question::Answer` (or multi-line with `?` on its own line).*
 
 ---
 

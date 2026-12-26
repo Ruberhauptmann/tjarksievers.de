@@ -2,7 +2,7 @@
 title = "Dynamical mean-field theory of strongly correlated fermion systems and the limit of infinite dimensions"
 url = "/notes/georgesdynamicalmeanfieldtheory1996/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 link = "https://doi.org/10.1103/RevModPhys.68.13"
 date = 2026-12-20
 lastmod = 2026-12-20

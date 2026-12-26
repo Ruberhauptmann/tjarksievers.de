@@ -2,7 +2,7 @@
 title = "Superfluid density and collective modes of fermion superfluid in dice lattice"
 url = "/notes/wusuperfluiddensitycollective2021/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 link = "https://doi.org/10.1038/s41598-021-93007-z"
 date = 2026-12-20
 lastmod = 2026-12-20

@@ -7,7 +7,6 @@ date = 2026-12-26
 lastmod = 2026-12-26
 +++
 
-**Status legend:** `stub` (links only) → `collecting` (papers gathered) → `learning` (summary exists, gaps known) → `solid` (could teach it)
 
 **In one sentence:** A Green's function is the probability amplitude for a particle added to the system at time $t'$ to still be there at time $t$ (or, in frequency space, how the system responds at one energy to a perturbation at another), and it is the central object of many-body theory because expectation values of one-body observables follow from it directly.
 
@@ -23,9 +22,10 @@ I always follow [Many-Body Quantum Theory in Condensed Matter Physics: An Introd
 - [ ] What are the pros and cons of the equation-of-motion method vs. Feynman diagrams? (→ [Many-Body Quantum Theory in Condensed Matter Physics: An Introduction](../bruusmanybodyquantumtheory2004/))
 - [ ] Where does the superfluid weight / stiffness come from as a Green's function object? (→ )
 
-### Remaining to do / to understand
+### Open questions
 - Where does SparseIR fit in? Relationship to TRIQS, see Niklas' talk `240618_Witt_Low-rank_GF.pdf` and [sparse-ir: Optimal compression and sparse sampling of many-body propagators](../wallerbergersparseiroptimalcompression2023/) (also in [DMFT](../dmft/)).
 - Anomalous Green's functions ($F$, $F^\dagger$ from the expectation value $\langle c c \rangle$) and Nambu / Gor'kov formalism: to understand, working notes in [Many-Body Quantum Theory in Condensed Matter Physics: An Introduction](../bruusmanybodyquantumtheory2004/).
+
 
 ---
 
@@ -43,6 +43,7 @@ All of them contain the same spectral function $A(k,\omega)$; they differ in how
 
 ### The strategy of many-body theory in one line
 Interactions enter through the **self-energy** $\Sigma$; $G$ and $G_0$ are related by the **Dyson equation**; every approximation scheme (mean field, FLEX, DMFT, GW) is a choice for $\Sigma$.
+
 
 ---
 
@@ -63,6 +64,7 @@ Interactions enter through the **self-energy** $\Sigma$; $G$ and $G_0$ are relat
 | $\mathcal{G}$ | Matsubara GF | $\mathcal{G}(\tau) = -\langle T_\tau c(\tau) c^\dagger(0) \rangle$, fermionic frequencies $\omega_n = (2n+1)\pi/\beta$ |
 | Matsubara sum | occupation from GF | $n = \langle c^\dagger c \rangle = \mathcal{G}(\tau = 0^-)$ |
 
+
 ---
 
 ## Derivations
@@ -76,6 +78,7 @@ Interactions enter through the **self-energy** $\Sigma$; $G$ and $G_0$ are relat
 
 When other sources join (Coleman, papers), their working notes live in their own notes; the distilled result always lands here.
 
+
 ---
 
 ## Connections
@@ -86,6 +89,7 @@ When other sources join (Coleman, papers), their working notes live in their own
 - [Mott Metal-Insulator Transition](../mott-metal-insulator-transition/): a Mott transition is visible in $A(\omega)$, the gap opening mid-band while the LDA band is wide. Spectral function language is the right language for this.
 - [d-wave superconductivity](../d-wave-superconductivity/) and [Cuprates](../cuprates/): NMR relaxation (Hebel) and the pseudogap are statements about $A(\mathbf{k},\omega)$; anomalous ($F$) Green's functions carry the order parameter.
 - [1D Anyons with Arbitrary Statistical Phase](../1d-anyons-with-arbitrary-statistical-phase/): the phase diagram characterization via adding/removing particles is single-particle Green's function reasoning (gap in the excitation spectrum).
+
 
 ---
 
@@ -118,6 +122,7 @@ How do you read off the particle number from a Matsubara Green's function?::$n =
 Why does DMFT compute Matsubara functions instead of $G^R$ directly?::Imaginary-time numerics (QMC) are stable: exponential damping instead of oscillations, discrete $i\omega_n$ instead of a continuum. Getting $G^R$ requires the ill-posed analytic continuation, which SparseIR makes cheap.
 
 Equation of motion vs. Feynman diagrams: what does each buy you?::Same physics, two accounting systems: EOM is systematic but the bookkeeping explodes combinatorially; diagrams make the combinatorics visual and allow resumming infinite series (Dyson, GW, FLEX).
+
 
 ---
 

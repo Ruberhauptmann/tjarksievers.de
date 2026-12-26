@@ -2,7 +2,7 @@
 title = "DataLad: distributed system for joint management of code, data, and their relationship"
 url = "/notes/halchenkodataladdistributedsystem2021/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 link = "https://doi.org/10.21105/joss.03262"
 date = 2026-12-20
 lastmod = 2026-12-20

@@ -2,7 +2,7 @@
 title = "High Tc Superconductivity of La-Ba-Cu Oxides"
 url = "/notes/uchidahightcsuperconductivity1987/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 link = "https://doi.org/10.1143/JJAP.26.L1"
 date = 2026-12-20
 lastmod = 2026-12-20

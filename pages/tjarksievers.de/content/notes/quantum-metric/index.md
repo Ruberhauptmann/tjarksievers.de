@@ -7,7 +7,6 @@ lastmod = 2026-12-26
 download = "240627_Sievers_Flat_Band_SC.pdf"
 +++
 
-**Status legend:** `stub` (links only) → `collecting` (papers gathered) → `learning` (summary exists, gaps known) → `solid` (could teach it)
 
 **In one sentence:**
 
@@ -15,8 +14,9 @@ download = "240627_Sievers_Flat_Band_SC.pdf"
 *Try to answer before reading further; the answer location is in parentheses.*
 - [ ]
 
-### Remaining to do / to understand
+### Open questions
 -
+
 
 ---
 
@@ -52,6 +52,7 @@ Josephson Junctions: [Flat Band Josephson Junctions with Quantum Metric](../lifl
 
 For degenerate bands: [Nontrivial quantum geometry of degenerate flat bands](../meranontrivialquantumgeometry2022/)
 
+
 ---
 
 ## Definitions and notation
@@ -59,12 +60,14 @@ For degenerate bands: [Nontrivial quantum geometry of degenerate flat bands](../
 | ------ | ------- | ------- |
 |  |  |  |
 
+
 ---
 
 ## Derivations
 *The working math. Each subsection should end with the result boxed and a one-line takeaway.*
 
 ###
+
 
 ---
 
@@ -75,10 +78,12 @@ For degenerate bands: [Nontrivial quantum geometry of degenerate flat bands](../
 - [Superfluid stiffness, superfluid weight](../superfluid-stiffness-superfluid-weight/): always calculate superfluid weight/stiffness
 - [Twisted Bilayer Graphene](../twisted-bilayer-graphene/): the flat-band host where this matters most
 
+
 ---
 
 ## Flashcards
 *Spaced repetition: add `flashcards` to the note's tags in frontmatter to activate the plugin, then write cards as `Question::Answer` (or multi-line with `?` on its own line).*
+
 
 ---
 

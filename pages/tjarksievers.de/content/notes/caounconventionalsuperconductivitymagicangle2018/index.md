@@ -2,7 +2,7 @@
 title = "Unconventional superconductivity in magic-angle graphene superlattices"
 url = "/notes/caounconventionalsuperconductivitymagicangle2018/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 link = "https://doi.org/10.1038/nature26160"
 date = 2026-12-20
 lastmod = 2026-12-20

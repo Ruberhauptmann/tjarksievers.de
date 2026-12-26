@@ -2,7 +2,7 @@
 title = "Geometric Origin of Superfluidity in the Lieb-Lattice Flat Band"
 url = "/notes/julkugeometricoriginsuperfluidity2016/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 link = "https://doi.org/10.1103/PhysRevLett.117.045303"
 date = 2026-12-20
 lastmod = 2026-12-20

@@ -2,7 +2,7 @@
 title = "No superconductivity in Pb$_9$Cu$_1$(PO$_4$)$_6$O found in orbital and spin fluctuation exchange calculations"
 url = "/notes/wittnosuperconductivitypb2023/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 link = "https://doi.org/10.21468/SciPostPhys.15.5.197"
 date = 2026-12-20
 lastmod = 2026-12-20

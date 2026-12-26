@@ -6,7 +6,6 @@ date = 2026-12-26
 lastmod = 2026-12-26
 +++
 
-**Status legend:** `stub` (links only) → `collecting` (papers gathered) → `learning` (summary exists, gaps known) → `solid` (could teach it)
 
 **In one sentence:**
 
@@ -14,8 +13,9 @@ lastmod = 2026-12-26
 *Try to answer before reading further; the answer location is in parentheses.*
 - [ ]
 
-### Remaining to do / to understand
+### Open questions
 - Summarise the [Nature article](https://www.nature.com/articles/d41586-024-00716-2), talk about problems in the papers
+
 
 ---
 
@@ -43,6 +43,7 @@ Niklas published [No superconductivity in Pb$_9$Cu$_1$(PO$_4$)$_6$O found in orb
 
 This story tells more things
 
+
 ---
 
 ## Definitions and notation
@@ -50,10 +51,12 @@ This story tells more things
 | ------ | ------- | ------- |
 |  |  |  |
 
+
 ---
 
 ## Derivations
 ###
+
 
 ---
 
@@ -65,10 +68,12 @@ This story tells more things
 
 - Sparked (along with the Majorana scandals) a conversation about scientific conduct in condensed matter physics, availability of data and reproducibility, under the umbrella [FAIR Research and Data Management](../fair-research-and-data-management/)
 
+
 ---
 
 ## Flashcards
 *Spaced repetition: add `flashcards` to the note's tags in frontmatter to activate the plugin, then write cards as `Question::Answer` (or multi-line with `?` on its own line).*
+
 
 ---
 

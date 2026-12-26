@@ -2,7 +2,7 @@
 title = "The Physics of Quantum Impurity Models"
 url = "/notes/vondelftphysicsquantumimpurity2022/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 date = 2026-12-20
 lastmod = 2026-12-20
 +++

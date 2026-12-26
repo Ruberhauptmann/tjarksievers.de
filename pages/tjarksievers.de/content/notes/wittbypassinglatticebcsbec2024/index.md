@@ -2,7 +2,7 @@
 title = "Bypassing the lattice BCS-BEC crossover in strongly correlated superconductors: resilient coherence from multiorbital physics"
 url = "/notes/wittbypassinglatticebcsbec2024/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 link = "https://arxiv.org/abs/2310.09063"
 date = 2026-12-20
 lastmod = 2026-12-20

@@ -2,7 +2,7 @@
 title = "Engineering flat bands in twisted-bilayer graphene away from the magic angle with chiral optical cavities"
 url = "/notes/jiangengineeringflatbands2024/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 link = "https://arxiv.org/abs/2306.05149"
 date = 2026-12-20
 lastmod = 2026-12-20

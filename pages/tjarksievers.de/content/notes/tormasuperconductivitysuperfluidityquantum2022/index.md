@@ -2,7 +2,7 @@
 title = "Superconductivity, superfluidity and quantum geometry in twisted multilayer systems"
 url = "/notes/tormasuperconductivitysuperfluidityquantum2022/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 link = "https://doi.org/10.1038/s42254-022-00466-y"
 tags = ["quantum metric"]
 date = 2026-12-20

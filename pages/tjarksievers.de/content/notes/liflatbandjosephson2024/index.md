@@ -2,7 +2,7 @@
 title = "Flat Band Josephson Junctions with Quantum Metric"
 url = "/notes/liflatbandjosephson2024/"
 categories = ["References"]
-_build = {list = "never", render = "always"}
+build = {list = "never", render = "always"}
 link = "https://arxiv.org/abs/2404.09211"
 date = 2026-12-20
 lastmod = 2026-12-20

@@ -1,3 +1,5 @@
+set -euo pipefail
+
 files=(
   docker-compose.yml
   pages/tjarksievers.de/docker-compose.yml
