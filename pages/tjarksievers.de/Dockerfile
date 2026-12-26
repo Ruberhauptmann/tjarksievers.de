@@ -12,6 +12,7 @@ RUN apt-get -y update \
 COPY assets /src/assets/
 COPY content/ /src/content/
 COPY data/ /src/data/
+COPY static/ /src/static/
 COPY themes/ /src/themes/
 COPY config.toml /src/
 

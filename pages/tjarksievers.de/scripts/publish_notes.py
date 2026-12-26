@@ -9,6 +9,7 @@ import re
 import shutil
 import tomllib
 import unicodedata
+from collections import deque
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from functools import lru_cache
@@ -376,6 +377,25 @@ def _split_wiki_target(raw: str) -> tuple[str, str, str]:
     return target.strip(), alias, fragment if fragment_separator else ""
 
 
+def _linked_vault_notes(body: str, vault: Path, note_index: dict[str, list[Path]]) -> list[Path]:
+    """Return vault notes referenced by wiki-links outside code fences."""
+    linked = []
+    fence = None
+    for line in body.splitlines(keepends=True):
+        fence_match = re.match(r"^\s*(`{3,}|~{3,})", line)
+        if fence_match:
+            marker = fence_match.group(1)
+            fence = None if fence == marker else (fence or marker)
+            continue
+        if fence is None:
+            for match in OBSIDIAN_LINK.finditer(line):
+                target, _alias, _fragment = _split_wiki_target(match.group(2))
+                note = _resolve_note(target, vault, note_index)
+                if note is not None:
+                    linked.append(note)
+    return linked
+
+
 def _read_toc(path: Path) -> list[dict]:
     entries = []
     section = "Notes"
@@ -551,32 +571,47 @@ def _plan_obsidian_notes(
         raise PublishError(f"Obsidian TOC not found: {toc}")
     note_index, file_index = _vault_indexes(vault)
     entries = _read_toc(toc)
-    selected = []
-    seen = set()
+    # Notes are pulled in transitively: every note linked from a selected note
+    # is selected as well, so internal links resolve on the public site.
+    # Paper/textbook reference notes stay external (arXiv/DOI) links.
+    selected: list[tuple[Path, str, str, str]] = []
+    seen: set[Path] = set()
     destinations = set(reserved_destinations)
-    for entry in entries:
-        source = _resolve_note(entry["target"], vault, note_index)
-        if source is None:
-            raise PublishError(f"TOC link not found in vault: {entry['target']}")
+    queue: deque[tuple[Path, str]] = deque()
+
+    def add(source: Path, category: str, fallback: str) -> None:
         resolved = source.resolve()
         if resolved in seen:
-            continue
+            return
         slug = _slugify(source.stem)
         if slug in destinations:
             raise PublishError(f"Duplicate public note destination: {slug}")
         seen.add(resolved)
         destinations.add(slug)
-        selected.append((source, slug, entry))
+        selected.append((source, slug, category, fallback))
+        queue.append((source, category))
 
-    selected_slugs = {source.resolve(): slug for source, slug, _entry in selected}
+    for entry in entries:
+        source = _resolve_note(entry["target"], vault, note_index)
+        if source is None:
+            raise PublishError(f"TOC link not found in vault: {entry['target']}")
+        add(source, entry["category"], entry["alias"] or entry["target"])
+
+    while queue:
+        source, category = queue.popleft()
+        _metadata, body = _split_note(source)
+        for linked in _linked_vault_notes(body, vault, note_index):
+            if _is_paper_note(linked, vault):
+                continue
+            add(linked, category, linked.stem)
+
+    selected_slugs = {source.resolve(): slug for source, slug, _category, _fallback in selected}
     selected_titles = {}
-    for source, _slug, entry in selected:
+    for source, _slug, _category, fallback in selected:
         metadata, _body = _split_note(source)
-        selected_titles[source.resolve()] = _note_title(
-            metadata, source, entry["alias"] or entry["target"]
-        )
+        selected_titles[source.resolve()] = _note_title(metadata, source, fallback)
     plan = []
-    for source, slug, entry in selected:
+    for source, slug, category, _fallback in selected:
         metadata, body = _split_note(source)
         body, files, first_pdf = _transform_obsidian_body(
             source, body, metadata, vault, note_index, file_index, selected_slugs, selected_titles
@@ -585,7 +620,7 @@ def _plan_obsidian_notes(
         fields = {
             "title": title,
             "url": f"/notes/{slug}/",
-            "categories": [entry["category"]],
+            "categories": [category],
         }
         tags = _metadata_list(_metadata_value(metadata, "tags"))
         if not tags:

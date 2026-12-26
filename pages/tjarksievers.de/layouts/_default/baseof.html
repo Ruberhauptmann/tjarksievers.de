@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Lang | default .Site.Language.Locale }}">
+{{ partial "head.html" . }}
+{{- /* Site-level override of the theme baseof: adds the KaTeX stylesheet needed
+       for the build-time rendered math (see layouts/_default/_markup/render-passthrough.html).
+       <link rel="stylesheet"> is body-ok, so placing it here is valid HTML. */ -}}
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
+
+<body class="botanical-site">
+<a class="botanical-skip-link" href="#main-content">Skip to content</a>
+{{- partial "dev/dev-tools.html" . -}}
+{{- partial "header.html" . -}}
+        <main id="main-content" class="relative" tabindex="-1">
+            <div class="max-w-[100vw] min-h-screen pb-16">
+                {{- block "main" . }}{{- end }}
+            </div>
+        </main>
+        {{- partial "footer.html" . -}}
+</body>
+</html>

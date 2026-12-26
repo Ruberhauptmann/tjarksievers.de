@@ -121,7 +121,7 @@ class PublishNotesTest(unittest.TestCase):
         (attachments / "slides.pdf").write_bytes(b"pdf")
         self.set_obsidian(vault)
 
-        self.assertEqual(publish(self.manifest, self.source, self.output), 2)
+        self.assertEqual(publish(self.manifest, self.source, self.output), 3)
 
         topic = (self.output / "topic" / "index.md").read_text(encoding="utf-8")
         self.assertIn('title = "Topic title"', topic)
@@ -129,7 +129,7 @@ class PublishNotesTest(unittest.TestCase):
         self.assertIn("lastmod = 2024-01-01", topic)
         self.assertIn('url = "/notes/topic/"', topic)
         self.assertIn('[Other alias](../other/)', topic)
-        self.assertIn('Private', topic)
+        self.assertIn('[Private](../private/)', topic)
         self.assertIn('![diagram](<image.png>)', topic)
         self.assertIn('<slides.pdf#page=2>', topic)
         self.assertIn('download = "slides.pdf"', topic)
@@ -138,7 +138,7 @@ class PublishNotesTest(unittest.TestCase):
         self.assertTrue((self.output / "topic" / "slides.pdf").is_file())
         other = (self.output / "other" / "index.md").read_text(encoding="utf-8")
         self.assertIn('title = "Other alias"', other)
-        self.assertFalse((self.output / "private").exists())
+        self.assertTrue((self.output / "private" / "index.md").is_file())
 
     def test_explicit_dates_and_paper_links(self):
         vault = self.root / "vault"
@@ -163,6 +163,40 @@ class PublishNotesTest(unittest.TestCase):
         self.assertIn("lastmod = 2024-01-02", dated)
         self.assertIn("[Paper](<https://arxiv.org/abs/2306.05149>)", dated)
         self.assertFalse((self.output / "paper2024").exists())
+
+    def test_pulls_transitively_linked_notes(self):
+        vault = self.root / "vault"
+        resources = vault / "03 Resources"
+        resources.mkdir(parents=True)
+        (resources / "Overview over my notes.md").write_text(
+            "# Science\n## Physics\n- [[A]]\n",
+            encoding="utf-8",
+        )
+        (resources / "A.md").write_text(
+            "Links to [[B]] and [[C|alias for C]].\n```\n[[Fenced]]\n```\n",
+            encoding="utf-8",
+        )
+        (resources / "B.md").write_text("Links back to [[A]] and on to [[D]].\n", encoding="utf-8")
+        (resources / "C.md").write_text("Leaf C\n", encoding="utf-8")
+        (resources / "D.md").write_text("Leaf D\n", encoding="utf-8")
+        (resources / "Fenced.md").write_text("Only inside a code fence\n", encoding="utf-8")
+        (resources / "Unlinked.md").write_text("Never linked\n", encoding="utf-8")
+        self.set_obsidian(vault)
+
+        self.assertEqual(publish(self.manifest, self.source, self.output), 4)
+
+        a = (self.output / "a" / "index.md").read_text(encoding="utf-8")
+        self.assertIn("[B](../b/)", a)
+        self.assertIn("[C](../c/)", a)
+        self.assertIn("[[Fenced]]", a)
+        b = (self.output / "b" / "index.md").read_text(encoding="utf-8")
+        self.assertIn("[A](../a/)", b)
+        self.assertIn("[D](../d/)", b)
+        for slug in ("a", "b", "c", "d"):
+            note = (self.output / slug / "index.md").read_text(encoding="utf-8")
+            self.assertIn('categories = ["Physics"]', note)
+        self.assertFalse((self.output / "fenced").exists())
+        self.assertFalse((self.output / "unlinked").exists())
 
     def test_missing_toc_target_fails_before_clearing_output(self):
         vault = self.root / "vault"

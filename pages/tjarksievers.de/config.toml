@@ -66,3 +66,15 @@ summaryLength = 20
   name = "About"
   url = "/about"
   weight = 0
+
+# LaTeX math in Markdown ($...$, $$...$$, \(...\), \[...\]) is protected from
+# Goldmark via the passthrough extension and rendered at build time with Hugo's
+# embedded KaTeX (see layouts/_default/_markup/render-passthrough.html).
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.extensions]
+      [markup.goldmark.extensions.passthrough]
+        enable = true
+        [markup.goldmark.extensions.passthrough.delimiters]
+          block = [['$$', '$$'], ['\[', '\]']]
+          inline = [['$', '$'], ['\(', '\)']]

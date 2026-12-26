@@ -1,0 +1,9 @@
+{{- /* Render LaTeX math at build time with Hugo's embedded KaTeX (transform.ToMath).
+       .Type is "block" for $$...$$ / \[...\] and "inline" for $...$ / \(...\).
+       throwOnError=false renders invalid math inline instead of failing the build. */ -}}
+{{- $math := transform.ToMath .Inner (dict "displayMode" (eq .Type "block") "throwOnError" false) -}}
+{{- if eq .Type "block" -}}
+<div class="math math-display">{{ $math | safeHTML }}</div>
+{{- else -}}
+<span class="math math-inline">{{ $math | safeHTML }}</span>
+{{- end -}}

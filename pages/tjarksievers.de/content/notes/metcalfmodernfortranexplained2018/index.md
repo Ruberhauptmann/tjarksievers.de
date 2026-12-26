@@ -2,12 +2,22 @@
 title = "Modern Fortran explained: incorporating Fortran 2018"
 url = "/notes/metcalfmodernfortranexplained2018/"
 categories = ["Textbooks"]
+tags = ["flashcards/fortran"]
 date = 2026-12-26
 lastmod = 2026-12-26
 +++
 
+**Status legend for textbooks:** `unread` → `reading` → `reference`
+
 URL:
 Zotero Link: [Metcalf et al. - 2018 - Modern Fortran explained incorporating Fortran 20.pdf](zotero://select/library/items/8B7CBQFZ)
+
+## Summary and high-level thoughts
+*My Fortran reference book, worked through chapter by chapter as the basis of [Fortran](../fortran/).*
+
+## Chapters and notes
+*Per-chapter notes, worked sections, highlights, and exercises.*
+
 # Chapter 1: Whence Fortran?
 
 ## Introduction
@@ -71,7 +81,7 @@ Name, constant or label must be separated from an adjacent keyword, name, consta
 real x
 rewind 10
 30 do k=1,3
- ```
+```
 the blanks are required after `real`, `rewind`, `30` and `do`.
 Adjacent keywords must normally be separated, but some pairs like `else if` are not required to be separated, also some keywords like `inout` may be split as `in out`.
 
@@ -474,7 +484,7 @@ Which of the Fortran lines in the code
 	chide = ’Waste not,
 		want not!’
   0 c(3:4) = ’up"
-  ```
+```
 are correctly written according to the requirements of the Fortran source form? Which ones contain commentary? Which lines are initial lines and which are continuation lines?
 #### Solution
 
@@ -1613,13 +1623,102 @@ Fortran has a rich set of facilities for I/O.
 
 # Chapter 18: Floating-point exception handling
 
+## Chapters still to read
+*What is missing: chapters not started, sections left as stubs, TODOs.*
 
-## Chapters and notes
-*Per-chapter notes, worked sections, highlights.*
+- [ ] Chapter 3: `TODO: some things missing` (scalar logical expressions)
+- [ ] Chapter 7: Array features (partially worked)
+- [ ] Chapter 8: Specification statements (partially worked)
+- [ ] Chapter 9: Intrinsic procedures and modules (partially worked)
+- [ ] Chapter 10: Data transfer (partially worked)
+- [ ] Chapters 11-13: not started
+- [ ] Chapters 14-18: headings only, no notes yet
+- [ ] Chapters 19-20: Fortran 2008, not started
+- [ ] Appendices B, C
 
-### Chapter
+## Questions
 
 ## Why I use this book
 *Which topic notes build on it, which chapters matter for them.*
 
+- Basis of [Fortran](../fortran/): worked through chapter by chapter, with exercises and solutions
+
+## Related topics
+- [Fortran](../fortran/)
+- [Useful SLURM commands](../useful-slurm-commands/): Fortran codes run on HPC clusters
+
+## Flashcards
+*Seeded from my chapter notes and exercise solutions; picked up by the Spaced Repetition plugin (note tagged `flashcards/fortran`).*
+
+How long may a Fortran line be, and how do you continue it?::Up to 132 characters; each line followed by a continuation line gets the continuation mark `&` appended.
+
+How do you write comments and put several statements on one line?::Comments with `!` (to end of line, may contain any characters); several statements with the statement separator `;`.
+
+What are the five intrinsic data types?::Three numeric (integer, real, complex) and two non-numeric (character, logical).
+
+What are the three parts of a data type?::A set of data values, a means of denoting those values, and the set of operations allowed on them.
+
+How do you select an integer kind with range at least 6 decimal digits?::With the intrinsic inquiry function `selected_int_kind(6)` as a named constant, then used as kind suffix on constants, e.g. `-123456_k6`.
+
+How do you select a real kind with 9 significant decimals and exponent range 99?::With `selected_real_kind(9, 99)`, then suffix constants with the kind, e.g. `1.7_long`.
+
+What are the rules for legal Fortran names?::1 to 63 alphanumeric characters (letters, underscores, numerals), the first must be a letter; there are no reserved words.
+
+What are boz constants?::Binary, octal or hexadecimal constants (`b'1011'`, `o'715'`, `z'a2f'`) giving the bit sequence of a stored value, allowed only in limited circumstances.
+
+How do you write a complex literal constant?::A pair of literal constants (integer or real) separated by a comma, in parentheses: real part first, then imaginary part.
+
+How do you embed a quote character in a character string?::Use the other delimiter (`'He said "Hello"'`), or double the delimiter without intervening blanks (`'Isn''t it a nice day'`).
+
+How do you reference a component of a derived type?::With the component selector `%`, e.g. `you%id`; components may chain, e.g. `chain%next%index`.
+
+Define rank, extent and shape of an array.::Rank: number of dimensions (scalars have rank 0); extent: number of elements along a dimension; shape: the sequence of extents.
+
+What is the array element order?::Obtained by counting most rapidly in the early (first) dimensions.
+
+What is an array section, and why can't you subscript it?::A subarray referenced by subscript ranges, e.g. `a(i:j)`; it is itself an array, but its elements must be referenced directly (`b(k,l)`, not `b(k,1:n)(l)`).
+
+What is known about an allocatable array at declaration?::Its rank is declared, but its bounds are undefined until an `allocate` statement is executed.
+
+What is the recommended pointer declaration?::Initialize the pointer to null in the declaration with `=> null()`, otherwise pointers start undefined.
+
+How can pointers build linked lists?::Components of derived types may have the pointer attribute, e.g. a `next` component of type `entry` chaining to the next entry.
+
+What is the result of integer division `8/3` and `-8/3`?::`2` and `-2`: truncation towards the integer whose magnitude equals or is just below the exact result.
+
+What kind does the result of a mixed-mode expression have?::The weaker type is coerced into the stronger; the kind type parameter comes from the real/complex operand (or, for same-type operands, from the one with greater precision or range).
+
+Why is `a/1.7` less precise than `a/1.7_long`?::A literal constant in a mixed-mode expression is held to its own precision, here the default kind instead of `long`.
+
+What is the only intrinsic character operator?::Concatenation `//`; the result length is the sum of the operand lengths.
+
+What happens when assigning a character expression to a longer or shorter variable?::Longer variable: padded with blanks; shorter: truncated.
+
+Which logical operators exist, in decreasing precedence?::`.not.`, `.and.`, `.or.`, then `.eqv.` and `.neqv.`.
+
+Which relational operators exist for complex operands?::Only `==` and `/=`.
+
+How do you define an operator for a derived type?::Write a function with the operands as arguments and associate it with the operator token in an `interface operator(...)` block; the token may be intrinsic or a sequence of up to 63 letters.
+
+What is the difference between `p => target` and `p = target` for a pointer `p`?::Pointer assignment makes `p` point at the target (shape and bounds come from it); ordinary assignment copies data between the current targets.
+
+Why does the `target` attribute exist?::For code optimization: the compiler then knows a variable that is neither pointer nor target cannot be accessed through a pointer.
+
+Given `b => c`, then `a => b`, then `nullify(b)`: where does `a` point?::Still at `c`: the pointer assignment copies the association with the target, later changes to `b` do not affect `a`.
+
+What do `exit` and `cycle` do inside a `do` construct?::`exit` completes the construct entirely (and can leave any named construct); `cycle` jumps to the `end do`, skipping the rest of the current iteration but continuing the loop.
+
+What can a `case` selector contain, and which types may `select case` test?::A list of non-overlapping values and ranges of the same scalar type (character, logical or integer), e.g. `case (1, 2, 7, 10:17, 23)`, plus `case default` for the rest.
+
+What is the difference between a function and a subroutine?::A function returns a single object and does not alter its arguments; a subroutine is invoked with `call` and passes results through its arguments.
+
+What are the three kinds of subprograms?::External subprograms (program units in their own right), module subprograms (in a module) and internal subprograms (inside a host unit).
+
+Why is `implicit none` recommended?::Otherwise names beginning with i to n default to integer and the rest to real, so a misspelled name silently becomes a new variable of the wrong type.
+
+How do assumed-shape array arguments work?::The dummy (`dimension(:,:)`) takes the shape of the actual argument; declare lower bounds like `dimension(0:,0:)` for a natural subscript correspondence.
+
+What do the three argument intents mean?::`in`: the dummy must not be redefined by the procedure; `out`: for passing data out; `inout`: both directions.
+
+## References
 -
