@@ -2,3 +2,15 @@
 content/lecture-notes/
 content/lecture-notes/**
 nginx-config/lecture-notes.htpasswd
+
+# Not needed by the Dockerfile: dependencies are installed inside the image
+# (npm install), so the checked-in node_modules and example site only bloat
+# the build context that gets transferred to the remote docker daemon.
+themes/sunflower/node_modules/
+themes/sunflower/exampleSite/
+scripts/
+notes-curation.toml
+Dockerfile
+docker-compose.yml
+.dockerignore
+.DS_Store

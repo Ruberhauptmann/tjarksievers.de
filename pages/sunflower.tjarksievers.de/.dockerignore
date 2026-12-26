@@ -1,0 +1,10 @@
+# The Dockerfile only COPYs themes/, config.toml, content/, data/ and assets/.
+# public/ is a stale local build output and node_modules is reinstalled
+# inside the image via npm install, so neither belongs in the build context.
+public/
+themes/sunflower/node_modules/
+themes/sunflower/exampleSite/
+Dockerfile
+docker-compose.yml
+.dockerignore
+.DS_Store

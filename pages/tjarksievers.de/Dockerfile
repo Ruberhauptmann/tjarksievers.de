@@ -9,6 +9,12 @@ RUN apt-get -y update \
     && tar -xzf /tmp/hugo.tar.gz -C /usr/local/bin hugo \
     && rm /tmp/hugo.tar.gz
 
+# Install theme dependencies before copying site content so that content
+# edits do not invalidate the npm install layer.
+COPY themes/sunflower/package.json themes/sunflower/package-lock.json /src/themes/sunflower/
+
+RUN npm install ./themes/sunflower
+
 COPY assets /src/assets/
 COPY content/ /src/content/
 COPY data/ /src/data/
@@ -16,8 +22,6 @@ COPY layouts/ /src/layouts/
 COPY static/ /src/static/
 COPY themes/ /src/themes/
 COPY config.toml /src/
-
-RUN npm install ./themes/sunflower
 
 RUN hugo -d /target
 

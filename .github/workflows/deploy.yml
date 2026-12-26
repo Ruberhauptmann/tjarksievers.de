@@ -15,9 +15,12 @@ jobs:
     steps:
     - name: Checkout
       uses: actions/checkout@v4
-      with:
-        ssh-key: ${{ secrets.LECTURE_NOTES_DEPLOY_KEY }}
-        submodules: 'recursive'
+
+    # Only the public submodules are needed for the Docker builds. The private
+    # lecture-notes submodule is excluded from the build context (.dockerignore)
+    # and the Hugo build (ignoreFiles), so fetching it here only slows CI down.
+    - name: Init public submodules
+      run: git submodule update --init pages/tjarksievers.de/data pages/tjarksievers.de/themes/sunflower pages/sunflower.tjarksievers.de/themes/sunflower
 
     - name: Setup ssh
       env:
