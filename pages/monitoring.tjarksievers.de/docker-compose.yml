@@ -3,6 +3,7 @@ services:
     build:
       context: pages/monitoring.tjarksievers.de
       dockerfile: prometheus.Dockerfile
+    image: ghcr.io/ruberhauptmann/prometheus:${PROMETHEUS_TAG:-latest}
     container_name: prometheus
     expose:
       - "9090"
@@ -44,6 +45,7 @@ services:
     build:
       context: pages/monitoring.tjarksievers.de
       dockerfile: promtail.Dockerfile
+    image: ghcr.io/ruberhauptmann/promtail:${PROMTAIL_TAG:-latest}
     container_name: promtail
     volumes:
       - /var/log:/var/log:ro

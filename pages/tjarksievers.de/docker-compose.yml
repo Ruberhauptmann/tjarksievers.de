@@ -1,6 +1,7 @@
 services:
   tjarksievers-de:
     build: pages/tjarksievers.de
+    image: ghcr.io/ruberhauptmann/tjarksievers-de:${TJARKSIEVERS_DE_TAG:-latest}
     container_name: tjarksievers-de
     labels:
       - "traefik.http.routers.tjarksievers-de.rule=Host(`tjarksievers.de`)"

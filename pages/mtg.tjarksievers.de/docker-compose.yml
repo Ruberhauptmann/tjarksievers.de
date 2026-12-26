@@ -1,6 +1,7 @@
 services:
   mtg-tjarksievers-de:
     build: pages/mtg.tjarksievers.de
+    image: ghcr.io/ruberhauptmann/mtg-tjarksievers-de:${MTG_TJARKSIEVERS_DE_TAG:-latest}
     container_name: mtg-tjarksievers-de
     labels:
       - "traefik.http.routers.mtg-tjarksievers-de.rule=Host(`mtg.tjarksievers.de`)"

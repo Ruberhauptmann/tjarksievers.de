@@ -1,6 +1,7 @@
 services:
   sunflower-tjarksievers-de:
     build: pages/sunflower.tjarksievers.de
+    image: ghcr.io/ruberhauptmann/sunflower-tjarksievers-de:${SUNFLOWER_TJARKSIEVERS_DE_TAG:-latest}
     container_name: sunflower-tjarksievers-de
     labels:
       - "traefik.http.routers.sunflower-tjarksievers-de.rule=Host(`sunflower.tjarksievers.de`)"

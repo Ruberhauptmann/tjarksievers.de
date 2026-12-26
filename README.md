@@ -11,6 +11,11 @@ All the pages can be found under `pages` in respective directories.
 Each page has its own `docker-compose.yml` file; these are added to `deploy.sh`, which is run by the GitHub Actions workflow.
 All pages get deployed on every commit to main.
 
+Images for services with a `build:` section are built on the CI runner and pushed to the GitHub Container Registry (`ghcr.io/ruberhauptmann/<image>`); the server only pulls them and never builds anything itself.
+Each image is tagged with the git tree hash of its build context, so a service whose files did not change keeps its tag and is not rebuilt, re-pushed, pulled, or recreated.
+BuildKit's cache is stored in the registry as `<image>:buildcache`, so unchanged layers are neither rebuilt nor re-uploaded.
+`deploy.sh` therefore expects to run where it can build (CI, or locally after `docker login ghcr.io` with a token that has `packages:write`) and uses the `production` docker context only to pull and `compose up` on the server.
+
 Current pages under the domain:
 - Landing page with my CV and project showcases at [tjarksievers.de](https://tjarksievers.de)
 - Backend for saboga at [saboga.tjarksievers.de/api](https://saboga.tjarksievers.de/api)
@@ -33,6 +38,7 @@ All that is needed is a `docker-compose.yml` file, for example for the main page
 services:
   tjarksievers-de:
     build: pages/tjarksievers.de
+    image: ghcr.io/ruberhauptmann/tjarksievers-de:${TJARKSIEVERS_DE_TAG:-latest}
     container_name: tjarksievers-de
     labels:
       - "traefik.http.routers.tjarksievers-de.rule=Host(`tjarksievers.de`)"
@@ -45,6 +51,8 @@ services:
       - reverse-proxy
 ```
 The labels determine the domain under which the container is hosted, the network ensures that the reverse-proxy container can see and serve the container.
+The `image:` field is the registry name CI pushes the built image to. Its tag is interpolated from an environment variable named after the service — uppercased, `-` replaced by `_`, plus `_TAG` (here `TJARKSIEVERS_DE_TAG`) — which `deploy.sh` sets to the git tree hash of the build context.
+`deploy.sh` automatically builds and pushes every service that has a `build:` section, so no extra wiring is needed beyond the compose file.
 For deployment, add the path to the `docker-compose.yml` file under files in the `deploy.sh` file.
 
 ## Database for saboga
