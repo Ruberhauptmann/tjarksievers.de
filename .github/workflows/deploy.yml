@@ -33,6 +33,9 @@ jobs:
           IdentityFile ~/.ssh/deploy_key
           IdentitiesOnly yes
           StrictHostKeyChecking yes
+          ControlMaster auto
+          ControlPath ~/.ssh/cm-%r@%h:%p
+          ControlPersist 10m
         EOF
         cat host_key.txt >> ~/.ssh/known_hosts
         ssh -o BatchMode=yes deploy@tjarksievers.de true
