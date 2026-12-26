@@ -10,13 +10,23 @@ lastmod = 2026-12-26
 
 ## Highlights
 
-## Questions
-
-## Why I read this
 ## Chapters and notes
 
-### Chapter
+### Chapter 1: Scales and complexity
+
+Microscopic physics:
+### Chapter 2: Quantum fields
+
+## Chapters still to read
+
+- [ ]
+
+## Questions
 
 ## Why I use this book
 
+## Related topics
+-
+
+## References
 -

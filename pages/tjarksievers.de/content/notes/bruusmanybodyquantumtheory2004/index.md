@@ -7,7 +7,6 @@ date = 2026-12-26
 lastmod = 2026-12-26
 +++
 
-
 ## Summary and high-level thoughts
 
 My go-to many-body theory book: the working record for the Green's functions chapters lives here; [Greens Functions](../greens-functions/) is the synthesized topic note drawing on this book (and later others).
@@ -18,7 +17,7 @@ My go-to many-body theory book: the working record for the Green's functions cha
 
 ### Chapter 8: Green's functions
 
-#### Non-interacting Green's function (Bruus 8.2)
+#### Non-interacting Green's function
 From the definition, show for a free fermion:
 $$G_0^R(\mathbf{k}, t) = -i\theta(t) \left[ (1 - n_{\mathbf{k}}) e^{-i\epsilon_{\mathbf{k}} t} - n_{\mathbf{k}} e^{+i\epsilon_{\mathbf{k}} t} \right]$$
 *ToDo: actually do this, including the anticommutator bookkeeping (Bruus 8.2).* The two terms are the two time orderings of the $\theta$-function: amplitude to add a particle into an empty state and to remove one from an occupied state. Fourier transform gives the pole form $G_0^R(\mathbf{k},\omega) = [\omega - \epsilon_{\mathbf{k}} + \mu + i\eta]^{-1}$. **Takeaway:** a free particle is a single pole; interactions smear and move poles via $\Sigma$.

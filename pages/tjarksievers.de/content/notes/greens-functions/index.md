@@ -8,11 +8,6 @@ date = 2026-12-26
 lastmod = 2026-12-26
 +++
 
-
-A Green's function is the probability amplitude for a particle added to the system at time $t'$ to still be there at time $t$ (or, in frequency space, how the system responds at one energy to a perturbation at another), and it is the central object of many-body theory because expectation values of one-body observables follow from it directly.
-
-I follow [Many-Body Quantum Theory in Condensed Matter Physics: An Introduction](../bruusmanybodyquantumtheory2004/) (Ch. 8–12, 14–16).
-
 ### Self-test and recall questions
 - [ ] Write down the definition of the retarded Green's function. Why the $\theta(t-t')$? (→ [Many-Body Quantum Theory in Condensed Matter Physics: An Introduction](../bruusmanybodyquantumtheory2004/))
 - [ ] What is the spectral function $A(\omega)$, and what is its sum rule? (→ [Many-Body Quantum Theory in Condensed Matter Physics: An Introduction](../bruusmanybodyquantumtheory2004/))
