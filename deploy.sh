@@ -60,10 +60,13 @@ for name, s in d["services"].items():
 echo "Building and pushing images in parallel..."
 pids=()
 while IFS=$'\t' read -r svc image ctx dockerfile; do
+  # Cache ref is the image name without its tag, plus the fixed "buildcache"
+  # tag (a reference like name:<tag>:buildcache would be invalid).
+  cache_ref="${image%%:*}:buildcache"
   docker buildx build --push \
     --provenance=false \
-    --cache-from "type=registry,ref=${image}:buildcache" \
-    --cache-to "type=registry,ref=${image}:buildcache,mode=max" \
+    --cache-from "type=registry,ref=${cache_ref}" \
+    --cache-to "type=registry,ref=${cache_ref},mode=max" \
     --tag "$image" \
     --file "${ctx}/${dockerfile}" \
     "$ctx" &

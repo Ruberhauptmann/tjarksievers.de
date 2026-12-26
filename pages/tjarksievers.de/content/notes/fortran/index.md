@@ -7,7 +7,7 @@ lastmod = 2026-12-26
 +++
 
 
-**In one sentence:**
+
 
 <!--more-->
 
