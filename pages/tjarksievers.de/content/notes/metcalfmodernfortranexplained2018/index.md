@@ -7,11 +7,9 @@ lastmod = 2026-12-26
 +++
 
 
-
 ## Summary and high-level thoughts
 *My Fortran reference book, worked through chapter by chapter as the basis of [Fortran](../fortran/).*
 
-<!--more-->
 
 ## Chapters and notes
 *Per-chapter notes, worked sections, highlights, and exercises.*
