@@ -3,13 +3,13 @@ title = "Quantum Monte Carlo Impurity Solvers"
 url = "/notes/wernerquantummontecarlo/"
 categories = ["References"]
 build = {list = "never", render = "always"}
-date = 2026-12-20
-lastmod = 2026-12-20
+date = 2026-12-26
+lastmod = 2026-12-26
 +++
 
-URL:
-Zotero Link: [Werner - Quantum Monte Carlo Impurity Solvers.pdf](zotero://select/library/items/9WMN8JQT)
 ## Summary and high-level thoughts
+
+<!--more-->
 
 ## Highlights
 

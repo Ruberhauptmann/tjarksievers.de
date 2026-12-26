@@ -1,7 +1,7 @@
 +++
 title = "1D Anyons with Arbitrary Statistical Phase"
 url = "/notes/1d-anyons-with-arbitrary-statistical-phase/"
-categories = ["Science Topics"]
+categories = ["Science"]
 date = 2026-12-26
 lastmod = 2026-12-26
 download = "Presentation 1D Anyons with Arbitrary Statistical Phase.pdf"
@@ -9,6 +9,8 @@ download = "Presentation 1D Anyons with Arbitrary Statistical Phase.pdf"
 
 
 **In one sentence:**
+
+<!--more-->
 
 ### Self-test and recall questions
 *Try to answer before reading further; the answer location is in parentheses.*

@@ -3,13 +3,11 @@ title = "The Fulde–Ferrell–Larkin–Ovchinnikov state for ultracold fermions
 url = "/notes/kinnunenfuldeferrelllarkin2018/"
 categories = ["References"]
 build = {list = "never", render = "always"}
-link = "https://doi.org/10.1088/1361-6633/aaa4ad"
-date = 2026-12-20
-lastmod = 2026-12-20
+link = "https://dx.doi.org/10.1088/1361-6633/aaa4ad"
+date = 2026-12-26
+lastmod = 2026-12-26
 +++
 
-URL: https://dx.doi.org/10.1088/1361-6633/aaa4ad
-Zotero Link: [Kinnunen et al_2018_The Fulde–Ferrell–Larkin–Ovchinnikov state for ultracold fermions in lattice.pdf](zotero://select/library/items/9SFXTK8N)
 ## Summary and high-level thoughts
 
 Theoretical review of the spin-imbalanced superfluidity, in particular the elusive Fulde-Ferrell-LarkinOvchinnikov (FFLO) state (in the context of ultracold quantum gases)
@@ -26,6 +24,8 @@ In the Larkin-Ovchinnikov (LO) one pairs involve two opposite momenta $\pm q$
 FF states break the time-reversal symmetry but retain the translational one
 
 LO states are time-reversal-symmetric but there is no translational invariance
+
+<!--more-->
 
 ## Highlights
 

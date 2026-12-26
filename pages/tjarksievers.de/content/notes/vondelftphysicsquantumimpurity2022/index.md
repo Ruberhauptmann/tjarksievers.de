@@ -3,17 +3,17 @@ title = "The Physics of Quantum Impurity Models"
 url = "/notes/vondelftphysicsquantumimpurity2022/"
 categories = ["References"]
 build = {list = "never", render = "always"}
-date = 2026-12-20
-lastmod = 2026-12-20
+date = 2026-12-26
+lastmod = 2026-12-26
 +++
 
-URL:
-Zotero Link: [The Physics of Quantum Impurity Models.pdf](zotero://select/library/items/JIMV3QI3)
 ## Summary and high-level thoughts
 
 Gives an introduction to Impurity models and how they behave
 
 Can be interesting for how to analyse results (self energy, etc.)
+
+<!--more-->
 
 ## Highlights
 

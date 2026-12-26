@@ -1,7 +1,7 @@
 +++
 title = "DMFT"
 url = "/notes/dmft/"
-categories = ["Science Topics"]
+categories = ["Science"]
 date = 2026-12-26
 lastmod = 2026-12-26
 download = "240604_Bremer_Zwischenvortrag.pdf"
@@ -9,6 +9,8 @@ download = "240604_Bremer_Zwischenvortrag.pdf"
 
 
 **In one sentence:**
+
+<!--more-->
 
 ### Self-test and recall questions
 *Try to answer before reading further; the answer location is in parentheses.*

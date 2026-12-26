@@ -4,12 +4,10 @@ url = "/notes/wittbypassinglatticebcsbec2024/"
 categories = ["References"]
 build = {list = "never", render = "always"}
 link = "https://arxiv.org/abs/2310.09063"
-date = 2026-12-20
-lastmod = 2026-12-20
+date = 2026-12-26
+lastmod = 2026-12-26
 +++
 
-URL: http://arxiv.org/abs/2310.09063
-Zotero Link: [arXiv Fulltext PDF](zotero://select/library/items/S2KZAHVR)
 ## Summary and high-level thoughts
 
 Superconductivity emerges from the spatial coherence of a macroscopic condensate characterized by two intrinsic length scales: coherence length $\xi_0$ and the London penetration depth $\lambda_L$
@@ -24,6 +22,8 @@ London penetration depth and the coherence length are two of the most fundamenta
 Here: microscopic approach to calculate $\lambda_L$ and $\xi_0$ from the tolerance of SC pairing to spatial order parameter variations
 
 More details in notes for my master thesis manuscript
+
+<!--more-->
 
 ## Highlights
 

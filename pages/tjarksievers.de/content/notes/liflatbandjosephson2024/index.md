@@ -4,12 +4,10 @@ url = "/notes/liflatbandjosephson2024/"
 categories = ["References"]
 build = {list = "never", render = "always"}
 link = "https://arxiv.org/abs/2404.09211"
-date = 2026-12-20
-lastmod = 2026-12-20
+date = 2026-12-26
+lastmod = 2026-12-26
 +++
 
-URL: http://arxiv.org/abs/2404.09211
-Zotero Link: [Li et al_2024_Flat Band Josephson Junctions with Quantum Metric.pdf](zotero://select/library/items/VBB4TQN4)
 ## Summary and high-level thoughts
 
 “superconductor/flat band material/superconductor (S/FB/S) Josephson junctions (JJs)”
@@ -23,6 +21,8 @@ Zotero Link: [Li et al_2024_Flat Band Josephson Junctions with Quantum Metric.pd
 “ABS are able to carry long range and sizable supercurrents”
 
 “ξQM also controls how far the proximity effect can penetrate into the flat band material”
+
+<!--more-->
 
 ## Highlights
 

@@ -1,13 +1,15 @@
 +++
 title = "Superfluid stiffness, superfluid weight"
 url = "/notes/superfluid-stiffness-superfluid-weight/"
-categories = ["Science Topics"]
+categories = ["Science"]
 date = 2026-12-26
 lastmod = 2026-12-26
 +++
 
 
 **In one sentence:** The superfluid weight (a.k.a. superfluid stiffness or phase stiffness) is the energy cost of twisting the phase of the superconducting order parameter, microscopically the zero-momentum transverse current-current response function, and it is the quantity that actually decides the transition temperature (via BKT in 2D) and the London penetration depth, which is why flat-band superconductivity hinges on its geometric, quantum-metric contribution.
+
+<!--more-->
 
 ### Self-test and recall questions
 *Try to answer before reading further; the working notes behind each answer live in the paper notes and Bruus chapters.*

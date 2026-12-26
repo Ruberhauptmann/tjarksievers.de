@@ -1,15 +1,12 @@
 +++
 title = "Many-Body Quantum Theory in Condensed Matter Physics: An Introduction"
 url = "/notes/bruusmanybodyquantumtheory2004/"
-categories = ["Textbooks"]
+categories = ["Textbook"]
 date = 2026-12-26
 lastmod = 2026-12-26
 +++
 
-**Status legend for textbooks:** `unread` → `reading` → `reference`
 
-URL:
-Zotero Link: [Many-body quantum theory in condensed matt - Henrik Bruus.pdf](zotero://select/library/items/3ZW9UAGA)
 
 ## Summary and high-level thoughts
 *What kind of book is this, and what is it good for?*
@@ -49,7 +46,13 @@ $$G^<(\mathbf{k},\omega) = i A(\mathbf{k},\omega) f(\omega), \qquad G^>(\mathbf{
 ### Chapter 12: Feynman diagrams
 *ToDo: derive first-order self-energy via EOM by hand (Ch. 9), then check against the diagrammatic result (Ch. 12).* EOM is systematic but the bookkeeping explodes combinatorially; diagrams make the combinatorics visual and resummable (Dyson, GW, FLEX). **Takeaway:** same physics, two accounting systems; diagrams win once you resum infinite series.
 
-### Chapter 15: Superconductivity
+### Chapter 14: The electron-phonon interaction
+The coupling of electrons to lattice vibrations: physical origin (slow ions vs. fast electrons, m/M ~ $10^{-3}$), jellium and lattice-model forms, acoustic/optical phonons. *ToDo: work the coupling forms and the effective retarded interaction.* **Takeaway:** phonons mediate a retarded, effectively attractive electron-electron interaction: the basis of conventional superconductivity. → [Electron-Phonon Interaction](../electron-phonon-interaction/)
+
+### Chapter 15: Green's functions and phonons
+The phonon propagator $D(\mathbf{q},\omega)$ and the electron self-energy from the electron-phonon coupling; Migdal's theorem and the Eliashberg framework. *ToDo: derive the e-ph self-energy, understand why vertex corrections are suppressed by $\sqrt{m/M}$ (Migdal).* **Takeaway:** the e-ph self-energy's real part renormalizes the mass ($1+\lambda$), its imaginary part is the scattering rate. → [Electron-Phonon Interaction](../electron-phonon-interaction/)
+
+### Chapter 16: Superconductivity
 Matsubara treatment of BCS, Nambu / Gor'kov formalism, anomalous Green's functions: the $F$ and $F^\dagger$ functions that appear once there is an anomalous expectation value $\langle c c \rangle$. Needed for [d-wave superconductivity](../d-wave-superconductivity/) and [Superfluid stiffness, superfluid weight](../superfluid-stiffness-superfluid-weight/).
 - [ ] Nambu / Gor'kov formalism, not yet worked through
 
@@ -60,7 +63,9 @@ Matsubara treatment of BCS, Nambu / Gor'kov formalism, anomalous Green's functio
 - [ ] Chapter 9: self-energy via EOM (ToDo above)
 - [ ] Chapter 11: why imaginary time, anti-periodicity (ToDo above)
 - [ ] Chapter 12: EOM vs. diagrammatic first-order self-energy (ToDo above)
-- [ ] Chapter 15: Nambu / Gor'kov formalism
+- [ ] Chapter 14: electron-phonon coupling forms, retarded interaction
+- [ ] Chapter 15: phonon propagator, e-ph self-energy, Migdal's theorem
+- [ ] Chapter 16: Nambu / Gor'kov formalism
 - [ ] Chapter 6: linear response / Kubo formalism, needed for [Superfluid stiffness, superfluid weight](../superfluid-stiffness-superfluid-weight/)
 
 ## Questions
@@ -68,7 +73,7 @@ Matsubara treatment of BCS, Nambu / Gor'kov formalism, anomalous Green's functio
 ## Why I use this book
 *Which topic notes build on it, which chapters matter for them.*
 
-- [Greens Functions](../greens-functions/): the topic synthesis note; the working record for Ch. 8, 9, 11, 12, 15 lives here in the chapter sections
+- [Greens Functions](../greens-functions/): the topic synthesis note; the working record for Ch. 8, 9, 11, 12, 14, 15, 16 lives here in the chapter sections
 - [DMFT](../dmft/): impurity Green's functions, Matsubara functions, self-consistency
 - [d-wave superconductivity](../d-wave-superconductivity/): complementary treatment to the Coleman chapter
 

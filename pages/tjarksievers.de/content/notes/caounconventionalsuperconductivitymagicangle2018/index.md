@@ -3,13 +3,11 @@ title = "Unconventional superconductivity in magic-angle graphene superlattices"
 url = "/notes/caounconventionalsuperconductivitymagicangle2018/"
 categories = ["References"]
 build = {list = "never", render = "always"}
-link = "https://doi.org/10.1038/nature26160"
-date = 2026-12-20
-lastmod = 2026-12-20
+link = "https://www.nature.com/articles/nature26160"
+date = 2026-12-26
+lastmod = 2026-12-26
 +++
 
-URL: https://www.nature.com/articles/nature26160
-Zotero Link: [Full Text PDF](zotero://select/library/items/VZRNS7U5)
 ## Summary and high-level thoughts
 
 “realization of intrinsic unconventional superconductivity—which cannot be explained by weak electron–phonon interactions—in a two-dimensional superlattice created by stacking two sheets of graphene that are twisted relative to each other by a small angle”
@@ -71,6 +69,8 @@ Zotero Link: [Full Text PDF](zotero://select/library/items/VZRNS7U5)
 “Various pairing symmetries, including (d + id′)-wave, (px + ipy)-wave and spin-triplet s-wave symmetries, have been predicted theoretically in the hypothetical superconductivity of monolayer or few-layer graphene”
 
 “pairing symmetry might be chiral (d + id′)-wave,”
+<!--more-->
+
 ## Highlights
 
 ## Questions

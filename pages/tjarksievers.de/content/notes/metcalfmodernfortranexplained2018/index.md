@@ -1,15 +1,12 @@
 +++
 title = "Modern Fortran explained: incorporating Fortran 2018"
 url = "/notes/metcalfmodernfortranexplained2018/"
-categories = ["Textbooks"]
+categories = ["Textbook"]
 date = 2026-12-26
 lastmod = 2026-12-26
 +++
 
-**Status legend for textbooks:** `unread` → `reading` → `reference`
 
-URL:
-Zotero Link: [Metcalf et al. - 2018 - Modern Fortran explained incorporating Fortran 20.pdf](zotero://select/library/items/8B7CBQFZ)
 
 ## Summary and high-level thoughts
 *My Fortran reference book, worked through chapter by chapter as the basis of [Fortran](../fortran/).*

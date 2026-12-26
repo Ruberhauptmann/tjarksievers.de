@@ -3,13 +3,13 @@ title = "Cluster Extensions of Dynamical Mean-Field Theory"
 url = "/notes/potthoffclusterextensionsdynamical2018/"
 categories = ["References"]
 build = {list = "never", render = "always"}
-date = 2026-12-20
-lastmod = 2026-12-20
+date = 2026-12-26
+lastmod = 2026-12-26
 +++
 
-URL:
-Zotero Link: [Pavarini et al. - 2018 - DMFT From Infinite Dimensions to Real Materials .pdf](zotero://select/library/items/HS7X4ATS)
 ## Summary and high-level thoughts
+
+<!--more-->
 
 ## Highlights
 

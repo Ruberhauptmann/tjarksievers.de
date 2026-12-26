@@ -3,14 +3,12 @@ title = "Superconductivity, superfluidity and quantum geometry in twisted multil
 url = "/notes/tormasuperconductivitysuperfluidityquantum2022/"
 categories = ["References"]
 build = {list = "never", render = "always"}
-link = "https://doi.org/10.1038/s42254-022-00466-y"
+link = "https://www.nature.com/articles/s42254-022-00466-y"
 tags = ["quantum metric"]
-date = 2026-12-20
-lastmod = 2026-12-20
+date = 2026-12-26
+lastmod = 2026-12-26
 +++
 
-URL: https://www.nature.com/articles/s42254-022-00466-y
-Zotero Link: [Törmä et al_2022_Superconductivity, superfluidity and quantum geometry in twisted multilayer.pdf](zotero://select/library/items/QJ7966AD)
 ## Summary and high-level thoughts
 
 Superconductivity in moiré systems such as twisted bilayer graphene, which host flat, dispersionless electronic bands
@@ -23,6 +21,8 @@ Key points
 - Twisted bilayer graphene exhibits nearly flat bands at its Fermi energy for small twist angles. Theory work suggests that quantum geometry is essential for the experimentally observed twisted bilayer graphene superconductivity and that a topological invariant called Euler class provides a lower bound for its superfluid weight.
 - Ultracold gases offer another promising platform for highly controllable studies of superfluidity in moiré geometries. The first experiments are on the way.
 - A flat-band dispersion together with a quantum geometry that guarantees superfluidity are powerful guidelines for the search of superconductivity at elevated temperatures.
+
+<!--more-->
 
 ## Highlights
 

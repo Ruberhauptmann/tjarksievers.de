@@ -4,12 +4,10 @@ url = "/notes/kwanrealization1danyons2023/"
 categories = ["References"]
 build = {list = "never", render = "always"}
 link = "https://arxiv.org/abs/2306.01737"
-date = 2026-12-20
-lastmod = 2026-12-20
+date = 2026-12-26
+lastmod = 2026-12-26
 +++
 
-URL: http://arxiv.org/abs/2306.01737
-Zotero Link: [Kwan et al_2023_Realization of 1D Anyons with Arbitrary Statistical Phase.pdf](zotero://select/library/items/CJ637MYN)
 ## Summary and high-level thoughts
 
 “Low-dimensional quantum systems can host anyons, particles with exchange statistics that are neither bosonic nor fermionic”
@@ -23,6 +21,8 @@ Zotero Link: [Kwan et al_2023_Realization of 1D Anyons with Arbitrary Statistica
 Experimental realization of the theoretical work [Statistically induced phase transitions and anyons in 1D optical lattices](../keilmannstatisticallyinducedphase2011/)
 
 See more notes [1D Anyons with Arbitrary Statistical Phase](../1d-anyons-with-arbitrary-statistical-phase/)
+
+<!--more-->
 
 ## Highlights
 

@@ -3,13 +3,11 @@ title = "Superfluidity in topologically nontrivial flat bands"
 url = "/notes/peottasuperfluiditytopologicallynontrivial2015/"
 categories = ["References"]
 build = {list = "never", render = "always"}
-link = "https://doi.org/10.1038/ncomms9944"
-date = 2026-12-20
-lastmod = 2026-12-20
+link = "https://www.nature.com/articles/ncomms9944"
+date = 2026-12-26
+lastmod = 2026-12-26
 +++
 
-URL: https://www.nature.com/articles/ncomms9944
-Zotero Link: [Peotta_Törmä_2015_Superfluidity in topologically nontrivial flat bands.pdf](zotero://select/library/items/JPYEZYLE)
 
 ## Summary and high-level thoughts
 
@@ -21,6 +19,8 @@ integral over the Brillouin-zone of the quantum metric gives superfluid weight i
 As an example, provide $D_S$ for the time-reversal invariant attractive Harper–Hubbard model
 
 Topologically nontrivial flat band is a promising concept for increasing the critical temperature of the superconducting transition.
+
+<!--more-->
 
 ## Highlights
 

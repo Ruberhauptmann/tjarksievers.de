@@ -3,13 +3,11 @@ title = "Nontrivial quantum geometry of degenerate flat bands"
 url = "/notes/meranontrivialquantumgeometry2022/"
 categories = ["References"]
 build = {list = "never", render = "always"}
-link = "https://doi.org/10.1103/PhysRevB.106.165133"
-date = 2026-12-20
-lastmod = 2026-12-20
+link = "https://link.aps.org/doi/10.1103/PhysRevB.106.165133"
+date = 2026-12-26
+lastmod = 2026-12-26
 +++
 
-URL: https://link.aps.org/doi/10.1103/PhysRevB.106.165133
-Zotero Link: [Mera and Mitscherling - 2022 - Nontrivial quantum geometry of degenerate flat ban.pdf](zotero://select/library/items/8IQBXWQ9)
 ## Summary and high-level thoughts
 
 “importance of the quantum metric in flat-band systems”
@@ -23,6 +21,8 @@ Zotero Link: [Mera and Mitscherling - 2022 - Nontrivial quantum geometry of dege
 “physical interpretation of this phenomenon in terms of transition dipole matrix elements between two bands”
 
 “show that the quantum metric gets enhanced, reduced, or remains unaffected depending on which bands collapse”
+
+<!--more-->
 
 ## Highlights
 

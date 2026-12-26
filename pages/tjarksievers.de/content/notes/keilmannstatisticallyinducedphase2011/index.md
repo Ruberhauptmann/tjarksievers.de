@@ -3,14 +3,12 @@ title = "Statistically induced phase transitions and anyons in 1D optical lattic
 url = "/notes/keilmannstatisticallyinducedphase2011/"
 categories = ["References"]
 build = {list = "never", render = "always"}
-link = "https://doi.org/10.1038/ncomms1353"
+link = "https://www.nature.com/articles/ncomms1353"
 tags = ["anyons"]
-date = 2026-12-20
-lastmod = 2026-12-20
+date = 2026-12-26
+lastmod = 2026-12-26
 +++
 
-URL: https://www.nature.com/articles/ncomms1353
-Zotero Link: [Keilmann et al_2011_Statistically induced phase transitions and anyons in 1D optical lattices.pdf](zotero://select/library/items/A5H8WMF8)
 ## Summary and high-level thoughts
 
 Proposal of an experimental setup to create anyons in one-dimensional lattices with fully tuneable exchange statistics.
@@ -23,6 +21,8 @@ Striking: can induce a phase transition by the mere control of the particle stat
 Experimental realisation in 2023 (not quite in the way proposed here): [Realization of 1D Anyons with Arbitrary Statistical Phase](../kwanrealization1danyons2023/)
 
 See more notes and presentation [1D Anyons with Arbitrary Statistical Phase](../1d-anyons-with-arbitrary-statistical-phase/)
+
+<!--more-->
 
 ## Highlights
 

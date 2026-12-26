@@ -1,13 +1,15 @@
 +++
 title = "Fortran"
 url = "/notes/fortran/"
-categories = ["Software and Tooling"]
+categories = ["Software"]
 date = 2026-12-26
 lastmod = 2026-12-26
 +++
 
 
 **In one sentence:**
+
+<!--more-->
 
 ### Self-test and recall questions
 *Try to answer before reading further; the answer location is in parentheses.*

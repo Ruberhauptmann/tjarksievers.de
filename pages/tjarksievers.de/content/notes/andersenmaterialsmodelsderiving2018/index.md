@@ -3,15 +3,15 @@ title = "From Materials to Models: Deriving Insight from Bands"
 url = "/notes/andersenmaterialsmodelsderiving2018/"
 categories = ["References"]
 build = {list = "never", render = "always"}
-date = 2026-12-20
-lastmod = 2026-12-20
+date = 2026-12-26
+lastmod = 2026-12-26
 +++
 
-URL:
-Zotero Link: [Pavarini et al. - 2018 - DMFT From Infinite Dimensions to Real Materials .pdf](zotero://select/library/items/8QEN6CPW)
 ## Summary and high-level thoughts
 
 Gives interpretations from band-structure (Hohenberg-Kohn-Sham eigenvalues)
+
+<!--more-->
 
 ## Highlights
 

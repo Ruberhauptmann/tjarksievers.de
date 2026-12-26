@@ -7,10 +7,15 @@ notes = [
 obsidian_vault = "/Users/tjark/Library/CloudStorage/ProtonDrive-tjarksievers@protonmail.com-folder/Privat"
 obsidian_toc = "03 Resources/Overview over my notes.md"
 
-# Each published note's category comes from its own folder under the TOC's
-# directory (TOC headings provide the display names), not from the note that
-# links to it. Atomic reference notes in `reference_folder` are pulled in like
-# any linked note, but all share `reference_category` and are hidden from the
-# notes overview and taxonomy lists (still rendered, so links resolve).
+# Each published note's category comes from its own frontmatter, not from the
+# note that links to it: `type` for papers and textbooks, `area` for topics.
+# The value is used as the category name as-is (first letter capitalized).
+# Notes without frontmatter fall back to their folder under the TOC's
+# directory, where TOC headings provide the display names. Atomic reference
+# notes (`type: atomic`, or `reference_folder` without frontmatter) are pulled
+# in like any linked note, but all share `reference_category` and are hidden
+# from the notes overview and taxonomy lists (still rendered, so links
+# resolve).
 reference_folder = "Paper"
 reference_category = "References"
+reference_type = "atomic"

@@ -5,12 +5,10 @@ categories = ["References"]
 build = {list = "never", render = "always"}
 link = "https://doi.org/10.1007/BF02193559"
 tags = ["mathematical physics"]
-date = 2026-12-20
-lastmod = 2026-12-20
+date = 2026-12-26
+lastmod = 2026-12-26
 +++
 
-URL: https://doi.org/10.1007/BF02193559
-Zotero Link: [Provost_Vallee_1980_Riemannian structure on manifolds of quantum states.pdf](zotero://select/library/items/4C69VZ8Z)
 ## Summary and high-level thoughts
 
 ### Points from Journal Club (Potthoff)
@@ -19,6 +17,8 @@ Zotero Link: [Provost_Vallee_1980_Riemannian structure on manifolds of quantum s
 - direct applications are a bit unclear: examples are from atomic physics and the notion of the metric and curvature does not immediately tell us anything about the family of states
 - Has a certain connections with Berry curvature, but the curvature given by the metric is not the same as it!
 - There are newer works defining everything here in a more mathematically rigorous way, in terms of fibre bundles
+
+<!--more-->
 
 ## Highlights
 

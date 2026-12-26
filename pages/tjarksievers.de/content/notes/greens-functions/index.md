@@ -1,7 +1,7 @@
 +++
 title = "Greens Functions"
 url = "/notes/greens-functions/"
-categories = ["Science Topics"]
+categories = ["Science"]
 tags = ["flashcards"]
 date = 2026-12-26
 lastmod = 2026-12-26
@@ -10,7 +10,9 @@ lastmod = 2026-12-26
 
 **In one sentence:** A Green's function is the probability amplitude for a particle added to the system at time $t'$ to still be there at time $t$ (or, in frequency space, how the system responds at one energy to a perturbation at another), and it is the central object of many-body theory because expectation values of one-body observables follow from it directly.
 
-I follow [Many-Body Quantum Theory in Condensed Matter Physics: An Introduction](../bruusmanybodyquantumtheory2004/) (Ch. 8–12, 15).
+I follow [Many-Body Quantum Theory in Condensed Matter Physics: An Introduction](../bruusmanybodyquantumtheory2004/) (Ch. 8–12, 14–16).
+
+<!--more-->
 
 ### Self-test and recall questions
 *Try to answer before reading further; the working notes behind each answer live in the Bruus chapter sections.*
@@ -78,7 +80,7 @@ When other sources join (Coleman, papers), their working notes live in their own
 *Related topics in the vault: what this note explains, and what it needs.*
 
 - [DMFT](../dmft/): the impurity Green's function is the central object; the self-consistency condition is $G_{\text{imp}} = G_{\text{local}}$, a Dyson-type relation. Cannot go deeper there without this note.
-- [Superfluid stiffness, superfluid weight](../superfluid-stiffness-superfluid-weight/): the superfluid weight is a current-current response function, i.e. a two-particle Green's function / Kubo object; my open question there needs the Kubo machinery that sits one level above this note (Bruus Ch. 6 linear response, then Ch. 15 for superconductivity).
+- [Superfluid stiffness, superfluid weight](../superfluid-stiffness-superfluid-weight/): the superfluid weight is a current-current response function, i.e. a two-particle Green's function / Kubo object; my open question there needs the Kubo machinery that sits one level above this note (Bruus Ch. 6 linear response, then Ch. 16 for superconductivity).
 - [Mott Metal-Insulator Transition](../mott-metal-insulator-transition/): a Mott transition is visible in $A(\omega)$, the gap opening mid-band while the LDA band is wide. Spectral function language is the right language for this.
 - [d-wave superconductivity](../d-wave-superconductivity/) and [Cuprates](../cuprates/): NMR relaxation (Hebel) and the pseudogap are statements about $A(\mathbf{k},\omega)$; anomalous ($F$) Green's functions carry the order parameter.
 - [1D Anyons with Arbitrary Statistical Phase](../1d-anyons-with-arbitrary-statistical-phase/): the phase diagram characterization via adding/removing particles is single-particle Green's function reasoning (gap in the excitation spectrum).
@@ -116,5 +118,5 @@ Equation of motion vs. Feynman diagrams: what does each buy you?::Same physics, 
 
 ---
 ## References
-- [Many-Body Quantum Theory in Condensed Matter Physics: An Introduction](../bruusmanybodyquantumtheory2004/): Ch. 8 (real-time GFs), Ch. 9 (EOM), Ch. 11 (Matsubara), Ch. 12 (Feynman diagrams), Ch. 15 (superconductivity, Nambu)
+- [Many-Body Quantum Theory in Condensed Matter Physics: An Introduction](../bruusmanybodyquantumtheory2004/): Ch. 8 (real-time GFs), Ch. 9 (EOM), Ch. 11 (Matsubara), Ch. 12 (Feynman diagrams), Ch. 14-15 (electron-phonon), Ch. 16 (superconductivity, Nambu)
 - [Introduction to Many-Body Physics](../colemanintroductionmanybodyphysics2015/): gentler complementary exposition of the same material

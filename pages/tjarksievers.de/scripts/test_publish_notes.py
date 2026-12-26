@@ -245,6 +245,47 @@ class PublishNotesTest(unittest.TestCase):
         self.assertIn('build = {list = "never", render = "always"}', paper)
         self.assertIn('link = "https://doi.org/10.1234/test"', paper)
 
+    def test_categories_come_from_type_and_area_frontmatter(self):
+        vault = self.root / "vault"
+        resources = vault / "03 Resources"
+        science = resources / "Science Topics"
+        books = resources / "Textbooks"
+        papers = resources / "Paper"
+        for folder in (science, books, papers):
+            folder.mkdir(parents=True)
+        (resources / "Overview over my notes.md").write_text(
+            "- [[Topic note]]\n- [[Book note]]\n",
+            encoding="utf-8",
+        )
+        (science / "Topic note.md").write_text(
+            "---\ntype:\n  - topic\narea: condensed matter\n---\nLinks [[Paper note]].\n",
+            encoding="utf-8",
+        )
+        (books / "Book note.md").write_text(
+            "---\ntype:\n  - textbook\n---\nBook body\n",
+            encoding="utf-8",
+        )
+        (papers / "Paper note.md").write_text(
+            "---\ntype:\n  - atomic\nDOI: \"10.1234/test\"\n---\nPaper body\n",
+            encoding="utf-8",
+        )
+        self.set_obsidian(vault)
+
+        self.assertEqual(publish(self.manifest, self.source, self.output), 3)
+
+        topic = (self.output / "topic-note" / "index.md").read_text(encoding="utf-8")
+        # The area value from Obsidian is used as the category name as-is.
+        self.assertIn('categories = ["Condensed matter"]', topic)
+        self.assertIn("[Paper note](../paper-note/)", topic)
+        book = (self.output / "book-note" / "index.md").read_text(encoding="utf-8")
+        self.assertIn('categories = ["Textbook"]', book)
+        # A paper is a hidden reference even though it sits in the Paper folder
+        # only by convention; the type drives it.
+        paper = (self.output / "paper-note" / "index.md").read_text(encoding="utf-8")
+        self.assertIn('categories = ["References"]', paper)
+        self.assertIn('build = {list = "never", render = "always"}', paper)
+        self.assertIn('link = "https://doi.org/10.1234/test"', paper)
+
     def test_missing_toc_target_fails_before_clearing_output(self):
         vault = self.root / "vault"
         resources = vault / "03 Resources"

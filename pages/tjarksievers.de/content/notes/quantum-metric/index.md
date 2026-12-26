@@ -1,7 +1,7 @@
 +++
 title = "Quantum Metric"
 url = "/notes/quantum-metric/"
-categories = ["Science Topics"]
+categories = ["Science"]
 date = 2026-12-26
 lastmod = 2026-12-26
 download = "240627_Sievers_Flat_Band_SC.pdf"
@@ -9,6 +9,8 @@ download = "240627_Sievers_Flat_Band_SC.pdf"
 
 
 **In one sentence:**
+
+<!--more-->
 
 ### Self-test and recall questions
 *Try to answer before reading further; the answer location is in parentheses.*

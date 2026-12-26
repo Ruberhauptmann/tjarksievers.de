@@ -69,7 +69,7 @@ def _read_config(path: Path) -> dict:
         raise PublishError("Curation manifest contains duplicate note entries")
     for note in notes:
         _validate_filename(note, "Note entry")
-    for key in ("obsidian_vault", "obsidian_toc", "reference_folder", "reference_category"):
+    for key in ("obsidian_vault", "obsidian_toc", "reference_folder", "reference_category", "reference_type"):
         if key in config and not isinstance(config[key], str):
             raise PublishError(f"{key} in the curation manifest must be a string")
     if "obsidian_toc" in config:
@@ -557,12 +557,18 @@ def _plan_obsidian_notes(
     reserved_destinations: set[str],
     reference_folder: str = "Paper",
     reference_category: str = "References",
+    reference_type: str = "atomic",
 ) -> list[PlannedNote]:
     if not toc.is_file():
         raise PublishError(f"Obsidian TOC not found: {toc}")
     note_index, file_index = _vault_indexes(vault)
     entries = _read_toc(toc)
     resources_root = toc.resolve().parent
+
+    def category_name(value: str) -> str:
+        """Category name taken from the vault value, first letter capitalized."""
+        key = value.strip()
+        return key[:1].upper() + key[1:]
 
     def note_folder(note: Path) -> str | None:
         """Folder of a note inside the resources root (the TOC's directory), if any."""
@@ -574,10 +580,12 @@ def _plan_obsidian_notes(
             return None
         return relative.parts[0]
 
-    # A note's category comes from its own folder under the resources root, not
-    # from the note that links to it. TOC headings provide the display name for
-    # folders that contain TOC-listed notes (e.g. "Software and Programming"
-    # -> "Software and Tooling"); other folders use their own name.
+    # A note's category comes from its own frontmatter, not from the note that
+    # links to it: `type` for papers and textbooks, `area` for topics. Notes
+    # without frontmatter fall back to their folder under the resources root,
+    # where TOC headings provide the display name for folders that contain
+    # TOC-listed notes (e.g. "Software and Programming" -> "Software and
+    # Tooling"); other folders use their own name.
     folder_category: dict[str, str] = {}
     for entry in entries:
         source = _resolve_note(entry["target"], vault, note_index)
@@ -587,8 +595,18 @@ def _plan_obsidian_notes(
         if folder is not None and folder != reference_folder:
             folder_category.setdefault(folder, entry["category"])
 
-    def categorize(note: Path, fallback_category: str) -> tuple[str, bool]:
-        """Return (category, hidden); the fallback applies outside the resources root."""
+    def categorize(note: Path, metadata: dict, fallback_category: str) -> tuple[str, bool]:
+        """Return (category, hidden) from the note's metadata, then its folder."""
+        raw_types = _metadata_list(_metadata_value(metadata, "type"))
+        types = [value.lower() for value in raw_types]
+        if reference_type in types:
+            return reference_category, True
+        if "topic" in types:
+            area = _metadata_value(metadata, "area")
+            if isinstance(area, str) and area.strip():
+                return category_name(area), False
+        if raw_types:
+            return category_name(raw_types[0]), False
         folder = note_folder(note)
         if folder is None:
             return fallback_category, False
@@ -598,8 +616,9 @@ def _plan_obsidian_notes(
 
     # Notes are pulled in transitively: every note linked from a selected note
     # is selected as well, so internal links resolve on the public site.
-    # Atomic reference notes (reference_folder) are published like any other
-    # note, but hidden from list pages and grouped under reference_category.
+    # Atomic reference notes (`type: atomic`, or reference_folder for notes
+    # without frontmatter) are published like any other note, but hidden from
+    # list pages and grouped under reference_category.
     selected: list[tuple[Path, str, str, bool, str]] = []
     seen: set[Path] = set()
     destinations = set(reserved_destinations)
@@ -612,7 +631,8 @@ def _plan_obsidian_notes(
         slug = _slugify(source.stem)
         if slug in destinations:
             raise PublishError(f"Duplicate public note destination: {slug}")
-        category, hidden = categorize(source, fallback_category)
+        metadata, _body = _split_note(source)
+        category, hidden = categorize(source, metadata, fallback_category)
         seen.add(resolved)
         destinations.add(slug)
         selected.append((source, slug, category, hidden, title_fallback))
@@ -695,7 +715,17 @@ def publish(
         _check_separate_directories(vault, output)
         reference_folder = (config.get("reference_folder") or "Paper").strip()
         reference_category = (config.get("reference_category") or "References").strip()
-        plan.extend(_plan_obsidian_notes(vault, toc, destinations, reference_folder, reference_category))
+        reference_type = (config.get("reference_type") or "atomic").strip()
+        plan.extend(
+            _plan_obsidian_notes(
+                vault,
+                toc,
+                destinations,
+                reference_folder,
+                reference_category,
+                reference_type,
+            )
+        )
 
     _clear_generated_output(output)
     for item in plan:

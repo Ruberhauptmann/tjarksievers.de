@@ -3,13 +3,11 @@ title = "Dynamical mean-field theory of strongly correlated fermion systems and 
 url = "/notes/georgesdynamicalmeanfieldtheory1996/"
 categories = ["References"]
 build = {list = "never", render = "always"}
-link = "https://doi.org/10.1103/RevModPhys.68.13"
-date = 2026-12-20
-lastmod = 2026-12-20
+link = "https://link.aps.org/doi/10.1103/RevModPhys.68.13"
+date = 2026-12-26
+lastmod = 2026-12-26
 +++
 
-URL: https://link.aps.org/doi/10.1103/RevModPhys.68.13
-Zotero Link: [Georges et al_1996_Dynamical mean-field theory of strongly correlated fermion systems and the.pdf](zotero://select/library/items/4AQ3FK84)
 ## Summary and high-level thoughts
 
 Review paper of dynamical mean-field theory of strongly correlated electron systems.
@@ -23,6 +21,8 @@ Is exact for models of correlated electrons in the limit of large lattice coordi
 Extends the standard mean-field construction from classical statistical mechanics to quantum problems
 
 Can be used for determination of phase diagrams (by comparing the stability of various types of long-range order), and the calculation of thermodynamic properties, one-particle Green’s functions, and response functions
+
+<!--more-->
 
 ## Highlights
 

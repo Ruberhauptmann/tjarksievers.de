@@ -4,12 +4,10 @@ url = "/notes/bednorzpossiblehightc1986/"
 categories = ["References"]
 build = {list = "never", render = "always"}
 link = "https://doi.org/10.1007/BF01303701"
-date = 2026-12-20
-lastmod = 2026-12-20
+date = 2026-12-26
+lastmod = 2026-12-26
 +++
 
-URL: https://doi.org/10.1007/BF01303701
-Zotero Link: [Bednorz_Müller_1986_Possible highTc superconductivity in the Ba−La−Cu−O system.pdf](zotero://select/library/items/NWHN5YIE)
 ## Summary and high-level thoughts
 
 One of the first papers for SC in Cuprates
@@ -19,6 +17,8 @@ One of the first papers for SC in Cuprates
 “prepared in polycrystalline form”
 
 “abrupt decrease by up to three orders of magnitude occurs, reminiscent of the onset of percolative superconductivity. The highest onset temperature is observed in the 30 K range.”
+
+<!--more-->
 
 ## Highlights
 

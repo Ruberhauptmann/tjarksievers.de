@@ -3,13 +3,11 @@ title = "Band geometry, Berry curvature, and superfluid weight"
 url = "/notes/liangbandgeometryberry2017/"
 categories = ["References"]
 build = {list = "never", render = "always"}
-link = "https://doi.org/10.1103/PhysRevB.95.024515"
-date = 2026-12-20
-lastmod = 2026-12-20
+link = "https://link.aps.org/doi/10.1103/PhysRevB.95.024515"
+date = 2026-12-26
+lastmod = 2026-12-26
 +++
 
-URL: https://link.aps.org/doi/10.1103/PhysRevB.95.024515
-Zotero Link: [Full Text](zotero://select/library/items/W5PFHHG2)
 
 We present a theory of the superfluid weight in multiband attractive Hubbard models within the BardeenCooper-Schrieffer (BCS) mean-field framework. We show how to separate the geometric contribution to the superfluid weight from the conventional one, and that the geometric contribution is associated with the interband matrix elements of the current operator. Our theory can be applied to systems with or without time-reversal symmetry. In both cases the geometric superfluid weight can be related to the quantum metric of the corresponding noninteracting systems. This leads to a lower bound on the superfluid weight given by the absolute value of the Berry curvature. We apply our theory to the attractive Kane-Mele-Hubbard and Haldane-Hubbard models, which can be realized in ultracold atom gases. Quantitative comparisons are made to state of the art dynamical mean-field theory and exact diagonalization results.
 ## Summary and high-level thoughts
@@ -53,6 +51,8 @@ superfluid weight in multiband attractive Hubbard models within the BardeenCoope
 “matrix element of the current operator is [jμ,σ (k)]mn = σ 〈m|∂μHσ (k)|n〉σ = ∂μεσ,mδmn + (εσ,m − εσ,n)σ 〈∂μm|n〉σ ,” ([Liang et al., 2017, p. 5](zotero://select/library/items/3TRBTPRV)) ([pdf](zotero://open-pdf/library/items/W5PFHHG2?page=5&annotation=U4ADLEMZ))
 
 “separate the superfluid weight into two terms: Ds μν = Ds conv,μν + Ds geom,μν , (16) where the geometric contribution Ds geom,μν is defined as the terms that depends only on the off-diagonal elements of the current operator, Ds geom,μν = ∑ k ∑ m=n p=q C mn pq [jμ,↑(k)]mn[jν,↓(−k)]qp, (17) and the terms containing diagonal elements of the current operator are defined to be the conventional superfluid weight Ds conv,μν” ([Liang et al., 2017, p. 5](zotero://select/library/items/3TRBTPRV)) ([pdf](zotero://open-pdf/library/items/W5PFHHG2?page=5&annotation=T8TFZLW4))
+
+<!--more-->
 
 ## Highlights
 

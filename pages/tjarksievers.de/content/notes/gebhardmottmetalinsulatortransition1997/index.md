@@ -1,13 +1,11 @@
 +++
 title = "The Mott Metal-Insulator Transition: Models and Methods"
 url = "/notes/gebhardmottmetalinsulatortransition1997/"
-categories = ["Textbooks"]
+categories = ["Textbook"]
 date = 2026-12-26
 lastmod = 2026-12-26
 +++
 
-URL: http://link.springer.com/10.1007/3-540-14858-2
-Zotero Link: [Submitted Version](zotero://select/library/items/4J5WZU23)
 
 # F. Gebhard - The Mott Metal-Insulator Transition
 
